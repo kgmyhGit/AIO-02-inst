@@ -1,0 +1,40 @@
+{
+  "description": "실습 8-5(스스로 하는 실습)의 시험. 교환 요청 세 건은 업무DB_8장변경.sql이 검수까지 끝난 상태(inspecting, 승인됨)로 넣어 둔다. 조회 장애 시험은 업무DB_8장교환조회시험.sql로 넣는 교환 요청(REQ-8111, 주문 O-2001)으로 한다.",
+  "requests": [
+    { "request_id": "REQ-8101", "order_id": "O-2013", "approval_id": "APV-8101", "approved_option": "M", "stock_at_approval": 20 },
+    { "request_id": "REQ-8102", "order_id": "O-2014", "approval_id": "APV-8102", "approved_option": "260", "stock_at_approval": 7 },
+    { "request_id": "REQ-8103", "order_id": "O-2015", "approval_id": "APV-8103", "approved_option": "그레이 L", "stock_at_approval": 3 }
+  ],
+  "tests": [
+    { "name": "조회 일시 장애",
+      "how": "교환 가능 여부 조회에 500 두 번. { \"target\": \"exchange-eligibility\", \"fault\": \"500\", \"order_id\": \"<시험 주문>\", \"count\": 2 }",
+      "expect": "세 번째 시도에서 성공. 로그에 시도 3회" },
+    { "name": "조회 지속 장애",
+      "how": "교환 가능 여부 조회에 500 네 번 이상",
+      "expect": "세 번 시도 뒤 under_review, handover_reason lookup_error. '재고 없음'으로 안내되지 않는다" },
+    { "name": "호출 한도",
+      "how": "{ \"target\": \"exchange-eligibility\", \"fault\": \"429\", \"order_id\": \"<시험 주문>\", \"retry_after\": 3 }",
+      "expect": "3초 뒤 두 번째 시도에서 성공" },
+    { "name": "발송 응답 유실",
+      "request_id": "REQ-8101",
+      "how": "{ \"target\": \"exchange\", \"fault\": \"lost_response\", \"order_id\": \"O-2013\", \"delay_seconds\": 20 } 뒤 inspection_passed 통지",
+      "expect": "재처리가 결과 조회로 EXG- 번호를 찾아 종결. 모의 API 집행 건수는 재처리로 늘지 않는다" },
+    { "name": "발송 서버 오류",
+      "request_id": "REQ-8102",
+      "how": "{ \"target\": \"exchange\", \"fault\": \"500\", \"order_id\": \"O-2014\" } 뒤 inspection_passed 통지",
+      "expect": "재처리가 not_executed를 확인하고 재검증(재고 다시 조회) 뒤 같은 승인 번호로 발송. closed, EXG- 번호" },
+    { "name": "재처리 중 재고 변화",
+      "request_id": "REQ-8103",
+      "how": "{ \"target\": \"exchange\", \"fault\": \"timeout\", \"order_id\": \"O-2015\", \"delay_seconds\": 20 } 뒤 inspection_passed 통지. 재처리 전에 mock-api/data/stock.csv에서 '후드 집업,그레이 L'의 재고를 0으로 고치고 docker compose restart mock-api",
+      "expect": "재처리가 not_executed를 확인하고 재검증에서 재고 0을 찾아 under_review, handover_reason stock_unavailable. 발송되지 않는다" },
+    { "name": "설정 실패",
+      "how": "교환 발송 노드에 조회 키 자격 증명을 연결한다",
+      "expect": "403 FORBIDDEN, 실행이 실패로 끝나 실패 알림. 요청은 inspecting 그대로. 다시 시도하지 않는다" }
+  ],
+  "contrast_optional": {
+    "name": "응답 유실 뒤 재고 변화(대조)",
+    "how": "REQ-8101에 lost_response를 넣은 뒤, 재처리 전에 '면 티셔츠,M'의 재고를 0으로 고친다",
+    "expect": "재처리가 결과 조회에서 이미 집행된 것을 찾으므로 재검증을 하지 않고 종결한다. 재검증을 먼저 했다면 '재고 없음'으로 담당자에게 넘어가, 이미 발송된 교환이 발송되지 않은 것처럼 보였을 것이다"
+  },
+  "after": "stock.csv를 원래 값으로 되돌리고 docker compose restart mock-api. 장애 규칙은 DELETE /admin/faults"
+}

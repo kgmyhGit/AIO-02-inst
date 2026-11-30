@@ -1,0 +1,47 @@
+{
+  "description": "실습 8-3의 시험 사례. 앞부분은 서브워크플로우 '주문 조회 재시도'를 직접 부르는 일곱 사례와 장애 규칙, 뒷부분은 '반품 판단 승인'에 붙인 뒤 확인하는 요청 세 건이다. 기대 결과 중 lookup_cases는 n8n 2.43.7에서 실행해 얻은 값과 같다(2026-10).",
+  "lookup_cases": [
+    { "case": "L-1 정상", "request_id": "REQ-T1", "order_id": "O-1011", "customer_name": "배수진",
+      "fault": null,
+      "expect": { "status": "ok", "attempts": 1, "log_results": ["ok"] } },
+    { "case": "L-2 500 한 번", "request_id": "REQ-T2", "order_id": "O-1005", "customer_name": "정하늘",
+      "fault": { "target": "order", "fault": "500", "order_id": "O-1005", "count": 1 },
+      "expect": { "status": "ok", "attempts": 2, "log_results": ["retry_scheduled", "ok"] } },
+    { "case": "L-3 500 계속", "request_id": "REQ-T3", "order_id": "O-1012", "customer_name": "문서윤",
+      "fault": { "target": "order", "fault": "500", "order_id": "O-1012", "count": 5 },
+      "expect": { "status": "lookup_error", "attempts": 3, "log_results": ["retry_scheduled", "retry_scheduled", "lookup_error"], "rule_count_left": 2 } },
+    { "case": "L-4 429", "request_id": "REQ-T4", "order_id": "O-1004", "customer_name": "최민지",
+      "fault": { "target": "order", "fault": "429", "order_id": "O-1004", "retry_after": 2 },
+      "expect": { "status": "ok", "attempts": 2, "log_results": ["retry_scheduled", "ok"], "wait_seconds": 2 } },
+    { "case": "L-5 시간 초과", "request_id": "REQ-T5", "order_id": "O-1002", "customer_name": "이준호",
+      "fault": { "target": "order", "fault": "timeout", "order_id": "O-1002", "delay_seconds": 8 },
+      "expect": { "status": "ok", "attempts": 2, "log_results": ["retry_scheduled", "ok"], "first_error_code": "no_response" } },
+    { "case": "L-6 없는 주문", "request_id": "REQ-T6", "order_id": "O-1099", "customer_name": "한유진",
+      "fault": null,
+      "expect": { "status": "order_not_found", "attempts": 1, "log_results": ["order_not_found"] } },
+    { "case": "L-7 이름 불일치", "request_id": "REQ-T7", "order_id": "O-1001", "customer_name": "김철수",
+      "fault": null,
+      "expect": { "status": "name_mismatch", "attempts": 1, "log_results": ["name_mismatch"] } }
+  ],
+  "config_failure": {
+    "how": "주문 API 호출 노드의 자격 증명을 Value만 틀린 복제본으로 바꾼다",
+    "expect": { "status": "config_error", "attempts": 1, "error_code": "INVALID_API_KEY" }
+  },
+  "return_requests": [
+    { "request_id": "REQ-8201", "order_id": "O-1005", "customer_name": "정하늘",
+      "fault": { "target": "order", "fault": "500", "order_id": "O-1005", "count": 1 },
+      "expect": "두 번째 시도에서 조회 성공. 판단으로 넘어가 pending_approval, 승인 요청 메일" },
+    { "request_id": "REQ-8202", "order_id": "O-1012", "customer_name": "문서윤",
+      "fault": { "target": "order", "fault": "500", "order_id": "O-1012", "count": 5 },
+      "expect": "세 번 시도 뒤 under_review, handover_reason lookup_error. 고객 메일 없음" },
+    { "request_id": "REQ-8203", "order_id": "O-1099", "customer_name": "한유진",
+      "fault": null,
+      "expect": "한 번 시도, under_review, handover_reason order_not_found" }
+  ],
+  "collaboration_request": {
+    "request_id": "REQ-7001", "order_id": "O-1006",
+    "fault": { "target": "order", "fault": "500", "order_id": "O-1006", "count": 5 },
+    "expect_before_fix": "agent_runs.end_reason needs_info, failed_rules [\"order_lookup\"]",
+    "expect_after_fix": "agent_runs.end_reason lookup_error, failed_rules [\"order_lookup_error\"]. 장애를 지우고 다시 실행하면 협업 대상으로 다시 조회된다"
+  }
+}
