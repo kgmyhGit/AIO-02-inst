@@ -1,0 +1,20 @@
+info:
+  name: 장애삭제
+  type: http
+  seq: 1
+
+http:
+  method: DELETE
+  url: http://localhost:8000/admin/faults
+  auth:
+    type: apikey
+    key: X-API-Key
+    value: abcde
+    placement: header
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

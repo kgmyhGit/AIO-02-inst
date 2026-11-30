@@ -1,0 +1,10 @@
+opencollection: 1.0.0
+
+info:
+  name: 8장 경제뉴스 RSS 장애 설정
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
