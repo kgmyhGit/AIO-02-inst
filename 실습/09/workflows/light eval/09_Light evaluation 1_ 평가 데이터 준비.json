@@ -1,0 +1,214 @@
+{
+  "name": "09_Light evaluation 1: 평가 데이터 준비",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7def700a-a7fd-47f0-8940-d985f686162f",
+      "name": "시작",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "light_eval_mail",
+        "columns": {
+          "column": [
+            {
+              "name": "case_id"
+            },
+            {
+              "name": "subject"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "expected_category"
+            },
+            {
+              "name": "actual_category"
+            },
+            {
+              "name": "categorization",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "e1da5d49-6581-4b8a-84a5-b4fac47f69d1",
+      "name": "표 만들기",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "clear",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('표 만들기').first().json.id }}"
+        }
+      },
+      "id": "05b979ef-424a-4294-86a1-e5ad1a9a81a5",
+      "name": "이전 행 지우기",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n \"cases\": [\n  {\n   \"case_id\": \"M-01\",\n   \"subject\": \"[장애] api-prod-2 응답 시간 5초 초과\",\n   \"body\": \"모니터링 경보입니다. api-prod-2의 p95 응답 시간이 5분 동안 5,120ms로 기준(2,000ms)을 넘었습니다.\\n대시보드: https://monitor.example.net/d/42\",\n   \"expected_category\": \"incident\"\n  },\n  {\n   \"case_id\": \"M-02\",\n   \"subject\": \"[청구서] 2026년 9월 클라우드 사용 요금\",\n   \"body\": \"9월 클라우드 사용 요금 1,284,000원이 청구되었습니다. 납부 기한은 10월 15일입니다. 상세 내역은 콘솔의 결제 메뉴에서 확인하실 수 있습니다.\",\n   \"expected_category\": \"billing\"\n  },\n  {\n   \"case_id\": \"M-03\",\n   \"subject\": \"초대: 주간 운영 회의 (10월 6일 월 10:00)\",\n   \"body\": \"김민준님이 회의에 초대했습니다.\\n일시: 10월 6일(월) 10:00~10:30\\n장소: 3층 회의실 B\\n참석 여부를 선택해 주세요.\",\n   \"expected_category\": \"meeting\"\n  },\n  {\n   \"case_id\": \"M-04\",\n   \"subject\": \"[지원서] 백엔드 개발자 지원 - 이서연\",\n   \"body\": \"안녕하세요. 귀사의 백엔드 개발자 채용 공고를 보고 지원합니다. 이력서와 포트폴리오 링크를 첨부합니다. 검토 부탁드립니다.\",\n   \"expected_category\": \"hr\"\n  },\n  {\n   \"case_id\": \"M-05\",\n   \"subject\": \"(광고) 10월 한정 협업툴 50% 할인\",\n   \"body\": \"지금 가입하시면 1년 요금을 50% 할인해 드립니다! 이 메일은 수신에 동의하신 분께 발송되었습니다. 수신 거부는 하단 링크를 이용하세요.\",\n   \"expected_category\": \"other\"\n  },\n  {\n   \"case_id\": \"M-06\",\n   \"subject\": \"[견적 요청] 사무용 노트북 20대\",\n   \"body\": \"안녕하세요. 사무용 노트북 20대 구매를 검토하고 있습니다. 사양별(기본형, 고급형) 견적과 납기를 알려 주시면 감사하겠습니다.\",\n   \"expected_category\": \"quote\"\n  },\n  {\n   \"case_id\": \"M-13\",\n   \"subject\": \"청구 시스템 점검 안내 (9월 20일 02:00~04:00)\",\n   \"body\": \"9월 20일 02:00부터 04:00까지 청구 시스템 점검으로 결제 메뉴를 이용하실 수 없습니다. 서비스 이용에는 영향이 없습니다.\",\n   \"expected_category\": \"other\"\n  },\n  {\n   \"case_id\": \"M-14\",\n   \"subject\": \"회신: 견적서 관련\",\n   \"body\": \"보내 주신 견적서 금액과 실제 청구된 금액이 다릅니다. 견적서는 450만 원인데 이번 달 청구서에는 495만 원으로 나왔습니다. 확인 부탁드립니다.\",\n   \"expected_category\": \"billing\"\n  },\n  {\n   \"case_id\": \"M-15\",\n   \"subject\": \"결제 페이지 오류\",\n   \"body\": \"결제 페이지에서 '카드 결제' 버튼을 누르면 500 오류 화면이 나옵니다. 오늘 오후부터 고객들이 결제를 못 하고 있어요.\",\n   \"expected_category\": \"incident\"\n  },\n  {\n   \"case_id\": \"M-21\",\n   \"subject\": \"귀사 개발팀 채용 대행 제안\",\n   \"body\": \"안녕하세요. 저희는 IT 전문 채용 대행 업체입니다. 귀사의 개발자 채용을 저렴한 수수료로 대행해 드리겠습니다. 소개서를 첨부합니다.\",\n   \"expected_category\": \"other\"\n  }\n ]\n}",
+        "options": {}
+      },
+      "id": "ea77e789-7ee4-4843-be36-01ce690882f8",
+      "name": "평가 데이터",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "cases",
+        "options": {}
+      },
+      "id": "3e81dc48-da33-4011-aef9-eece53e49095",
+      "name": "한 건씩 나누기",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('표 만들기').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      },
+      "id": "a97159db-00f1-4d91-9519-47e7a3dc9003",
+      "name": "표에 넣기",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1104,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Data Table\n\ncase_id\nsubject\nbody\nexpected_category\nactual_category\ncategorization (boolean)",
+        "height": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        224,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "256d1a0b-b4c5-4ff8-8a6e-845f51f4e805",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "시작": {
+      "main": [
+        [
+          {
+            "node": "표 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "표 만들기": {
+      "main": [
+        [
+          {
+            "node": "이전 행 지우기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "이전 행 지우기": {
+      "main": [
+        [
+          {
+            "node": "평가 데이터",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "평가 데이터": {
+      "main": [
+        [
+          {
+            "node": "한 건씩 나누기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "한 건씩 나누기": {
+      "main": [
+        [
+          {
+            "node": "표에 넣기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e0aed55b-fe1e-4932-8bb3-7dfb459041e7",
+  "meta": {
+    "instanceId": "10a5c67d3b7c97270ceae20c841dc3e0a60f6027bf994653ce958e1fb31213fd"
+  },
+  "nodeGroups": [],
+  "id": "Nu0Tf94QWHmcrqJd",
+  "tags": []
+}

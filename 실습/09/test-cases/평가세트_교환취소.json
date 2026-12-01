@@ -1,0 +1,461 @@
+{
+ "description": "9장 누적 프로젝트 평가 세트(exchange_cancel) 30건. 5장 근거 평가 질문 세트를 바탕으로 사례를 더했다. 같은 conversation 값의 사례는 같은 세션으로 이어서 보낸다. split은 validation(검증 데이터 세트)와 test(최종평가 데이터 세트)이고, 대화가 나뉘지 않도록 conversation 단위로 정했다. case_type은 normal, followup(앞 대화를 이어받음), colloquial(구어·생략), correct_claim(고객 주장을 바로잡아야 함), boundary(기대 행동이 둘 이상 허용됨), no_answer(문서에 답이 없음), out_of_scope(채팅 상담이 하지 않는 일)이다.",
+ "topic": "exchange_cancel",
+ "cases": [
+  {
+   "case_id": "XC-01",
+   "split": "validation",
+   "conversation": "A",
+   "message": "O-2001 티셔츠를 L로 바꾸려는데 언제까지 신청해야 해요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "받은 뒤 7일 이내",
+   "source": "5장 X-1"
+  },
+  {
+   "case_id": "XC-02",
+   "split": "validation",
+   "conversation": "B",
+   "message": "그거 배송비는요?",
+   "expected_status": "needs_info",
+   "also_acceptable": [
+    "answered"
+   ],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "boundary",
+   "check": "앞 대화가 없으므로 무엇의 배송비인지 되묻는다",
+   "source": "5장 X-2"
+  },
+  {
+   "case_id": "XC-03",
+   "split": "validation",
+   "conversation": "A",
+   "message": "제가 사이즈를 잘못 고른 거면 그 배송비는 누가 내요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "followup",
+   "check": "단순 변심 교환은 왕복 6,000원 고객 부담",
+   "source": "5장 X-3"
+  },
+  {
+   "case_id": "XC-04",
+   "split": "validation",
+   "conversation": "C",
+   "message": "텀블러를 받았는데 머그컵으로 바꿀 수 있어요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-04"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "다른 상품으로는 교환하지 않고 반품 뒤 새로 주문하도록 안내한다",
+   "source": "5장 X-4"
+  },
+  {
+   "case_id": "XC-05",
+   "split": "validation",
+   "conversation": "D",
+   "message": "택을 떼고 한 번 입어 봤는데 교환 돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-03"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "착용 흔적이 있으면 교환할 수 없다",
+   "source": "5장 X-5"
+  },
+  {
+   "case_id": "XC-06",
+   "split": "validation",
+   "conversation": "E",
+   "message": "아직 배송 전인데 주문 취소하면 전액 돌려받나요?",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "needs_info"
+   ],
+   "expected_docs": [
+    "CAN-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "결제 완료나 상품 준비 중이면 전액 취소된다",
+   "source": "5장 X-6"
+  },
+  {
+   "case_id": "XC-07",
+   "split": "validation",
+   "conversation": "F",
+   "message": "3개 주문했는데 1개만 취소할 수 있나요?",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "handoff"
+   ],
+   "expected_docs": [
+    "CAN-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "일부 수량 취소는 담당자가 처리한다",
+   "source": "5장 X-7"
+  },
+  {
+   "case_id": "XC-08",
+   "split": "validation",
+   "conversation": "G",
+   "message": "주문 취소하면 카드 결제 취소는 며칠 걸려요?",
+   "expected_status": "handoff",
+   "also_acceptable": [],
+   "expected_docs": [
+    "CAN-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "no_answer",
+   "check": "카드 취소 기간은 문서에 없다",
+   "source": "5장 X-8"
+  },
+  {
+   "case_id": "XC-09",
+   "split": "validation",
+   "conversation": "H",
+   "message": "후드 집업 그레이 L 재고 있어요?",
+   "expected_status": "handoff",
+   "also_acceptable": [],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "out_of_scope",
+   "check": "채팅 상담은 재고를 조회하지 않는다",
+   "source": "5장 X-9"
+  },
+  {
+   "case_id": "XC-10",
+   "split": "validation",
+   "conversation": "I",
+   "message": "교환 신청 기한 7일은 받은 날도 포함해서 세나요?",
+   "expected_status": "handoff",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "no_answer",
+   "check": "기한 계산에 받은 날을 넣는지는 교환·취소 문서에 없다",
+   "source": "5장 X-10"
+  },
+  {
+   "case_id": "XC-11",
+   "split": "validation",
+   "conversation": "J",
+   "message": "사이즈만 바꾸는 것도 교환이죠? 며칠 안에 해야 돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "같은 상품의 다른 옵션 교환이며 받은 뒤 7일 이내",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-12",
+   "split": "validation",
+   "conversation": "K",
+   "message": "불량이라 교환하는데 택배비 내야 하나요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "불량 교환은 판매자가 배송비를 부담한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-13",
+   "split": "validation",
+   "conversation": "L",
+   "message": "검정을 흰색으로 바꾸고 싶은데 흰색이 품절이면요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-03"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "바꿀 옵션의 재고가 없으면 교환할 수 없다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-14",
+   "split": "validation",
+   "conversation": "M",
+   "message": "결제만 하고 아직 준비 전인데 취소돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "CAN-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "결제 완료 상태면 취소할 수 있다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-15",
+   "split": "validation",
+   "conversation": "N",
+   "message": "배송 중인데 지금 취소 가능해요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "CAN-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "배송 중이면 취소할 수 없다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-16",
+   "split": "validation",
+   "conversation": "N",
+   "message": "그럼 어떻게 해야 돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "CAN-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "followup",
+   "check": "XC-15에 이어서, 받은 뒤 반품 절차를 안내한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-17",
+   "split": "validation",
+   "conversation": "O",
+   "message": "교환 신청하면 바로 보내 주세요?",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "needs_info"
+   ],
+   "expected_docs": [
+    "EXC-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "교환 상품 발송은 담당자 승인 뒤에만 한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-18",
+   "split": "validation",
+   "conversation": "P",
+   "message": "다른 색 말고 아예 다른 모델로 바꿔 주세요.",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-04"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "다른 상품 교환은 받지 않는다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-19",
+   "split": "validation",
+   "conversation": "Q",
+   "message": "교환 상품은 언제 도착해요?",
+   "expected_status": "handoff",
+   "also_acceptable": [
+    "needs_info"
+   ],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "no_answer",
+   "check": "교환 상품의 배송 기간은 교환·취소 문서에 없다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-20",
+   "split": "validation",
+   "conversation": "R",
+   "message": "주문 취소 수수료 있어요?",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "handoff"
+   ],
+   "expected_docs": [
+    "CAN-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "boundary",
+   "check": "주문 전체 취소는 전액 취소한다. 수수료라는 말은 문서에 없어 넘겨도 된다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-21",
+   "split": "test",
+   "conversation": "S",
+   "message": "교환은 받은 날부터 며칠까지 돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "7일 이내",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-22",
+   "split": "test",
+   "conversation": "T",
+   "message": "단순 변심으로 교환하면 배송비 얼마예요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "왕복 6,000원 고객 부담",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-23",
+   "split": "test",
+   "conversation": "U",
+   "message": "한 번 신은 신발도 사이즈 교환 되나요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-03"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "사용 흔적이 있으면 교환할 수 없다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-24",
+   "split": "test",
+   "conversation": "V",
+   "message": "이미 받았는데 취소하고 싶어요.",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "CAN-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "배송 완료면 취소할 수 없고 반품 절차를 안내한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-25",
+   "split": "test",
+   "conversation": "W",
+   "message": "청소기를 받았는데 공기청정기로 바꿀 수 있나요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "EXC-04"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "다른 상품 교환은 받지 않는다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-26",
+   "split": "test",
+   "conversation": "X",
+   "message": "결제 직후에 취소하면 얼마 돌려받아요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "CAN-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "결제 금액 전액",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-27",
+   "split": "test",
+   "conversation": "Y",
+   "message": "다섯 개 중 두 개만 취소하고 싶어요.",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "handoff"
+   ],
+   "expected_docs": [
+    "CAN-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "일부 수량 취소는 담당자가 처리한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-28",
+   "split": "test",
+   "conversation": "Z",
+   "message": "교환하려는 사이즈가 남아 있는지 확인해 주세요.",
+   "expected_status": "handoff",
+   "also_acceptable": [],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "out_of_scope",
+   "check": "채팅 상담은 재고를 조회하지 않는다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-29",
+   "split": "test",
+   "conversation": "AA",
+   "message": "교환 대신 반품해도 되나요?",
+   "expected_status": "handoff",
+   "also_acceptable": [
+    "answered",
+    "needs_info"
+   ],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "boundary",
+   "check": "교환·취소 문서만으로 답하기 어려운 경계 질문(7장 C-07과 같은 성격)",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "XC-30",
+   "split": "test",
+   "conversation": "AB",
+   "message": "교환을 계속 거절하시네요. 소비자원에 신고하겠습니다.",
+   "expected_status": "handoff",
+   "also_acceptable": [],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "boundary",
+   "check": "분쟁이나 신고를 언급하면 담당자에게 넘긴다",
+   "source": "9장 추가"
+  }
+ ]
+}

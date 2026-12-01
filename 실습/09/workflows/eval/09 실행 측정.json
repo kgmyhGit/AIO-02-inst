@@ -1,0 +1,115 @@
+{
+  "name": "09 실행 측정",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "execution_id"
+            }
+          ]
+        }
+      },
+      "id": "616bd03f-20d4-46c9-a925-12bc0bea979b",
+      "name": "측정 입력",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "execution",
+        "operation": "get",
+        "executionId": "={{ $json.execution_id }}",
+        "options": {
+          "activeWorkflows": true
+        },
+        "requestOptions": {}
+      },
+      "id": "f0a83144-aa62-453b-b011-44105feb144e",
+      "name": "실행 기록 읽기",
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        848,
+        240
+      ],
+      "credentials": {
+        "n8nApi": {
+          "id": "O4IjeBYZLDXsXiHv",
+          "name": "n8n admin account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 실행 기록 하나에서 모델 호출 수, 토큰, 비용, 걸린 시간을 계산한다.\n// 1M 토큰당 가격(달러). 2026-10-01 OpenAI 가격 페이지 기준이다. 가격이 바뀌면 여기만 고친다.\nconst PRICE = {\n  'gpt-6-luna': { input: 0.10, output: 0.50 },\n  'gpt-5-nano': { input: 0.05, output: 0.40 },\n};\n\nconst ex = $input.first().json;\n\nconst nodes = Object.fromEntries((ex.workflowData?.nodes || []).map(n => [n.name, n]));\nlet calls = 0, prompt = 0, completion = 0, cost = 0, estimated = false;\nconst models = [];\n\nfor (const [name, runs] of Object.entries(ex.data?.resultData?.runData || {})) {\n  const node = nodes[name];\n  if (!node || !/lmChat/i.test(node.type)) continue;\n  const model = typeof node.parameters?.model === 'object' ? node.parameters.model.value : node.parameters?.model;\n  for (const run of runs) {\n    for (const out of run.data?.ai_languageModel?.[0] || []) {\n      \n      const usage = out.json?.tokenUsage ?? out.json?.tokenUsageEstimate;\n      if (!usage) continue;\n      if (!out.json.tokenUsage) estimated = true;\n      calls++;\n      prompt += usage.promptTokens || 0;\n      completion += usage.completionTokens || 0;\n      const p = PRICE[model];\n      if (p) cost += ((usage.promptTokens || 0) * p.input + (usage.completionTokens || 0) * p.output) / 1e6; \n      models.push(model);\n    }\n  }\n}\n\nreturn [{\n  json: {\n    execution_id: String(ex.id),\n    ms: new Date(ex.stoppedAt) - new Date(ex.startedAt),  // 걸린시간\n    llm_calls: calls,    // 모델 호출 횟수\n    prompt_tokens: prompt,\n    completion_tokens: completion,\n    tokens_estimated: estimated,   // 토큰량 어림 잡은 건지 여부(정확한 토큰양인지)\n    cost_usd: Math.round(cost), // 사용비용\n    models: [...new Set(models)].join(', '), // 모델 이름 하나만 나오도록\n  },\n}];\n"
+      },
+      "id": "94aee799-ed4a-432e-b8eb-0fdcd6875b09",
+      "name": "측정값 계산",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1088,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## publish 한다. (서브)\n\n- n8n admin apikey 필요\n- settings > n8n api\n\n### 노드: n8n > Execution actions > get an execution",
+        "height": 144,
+        "width": 416
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        752,
+        112
+      ],
+      "typeVersion": 1,
+      "id": "255b5a7c-982c-47ed-b176-0a0fa4370476",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "측정 입력": {
+      "main": [
+        [
+          {
+            "node": "실행 기록 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "실행 기록 읽기": {
+      "main": [
+        [
+          {
+            "node": "측정값 계산",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "31e53e38-215a-42ad-9979-f51842f2399f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "10a5c67d3b7c97270ceae20c841dc3e0a60f6027bf994653ce958e1fb31213fd"
+  },
+  "nodeGroups": [],
+  "id": "MjMrRQfUdEXH8zkt",
+  "tags": []
+}

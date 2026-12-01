@@ -1,0 +1,469 @@
+{
+ "description": "9장 누적 프로젝트 평가 세트(shipping_return) 30건. 5장 근거 평가 질문 세트를 바탕으로 사례를 더했다. 같은 conversation 값의 사례는 같은 세션으로 이어서 보낸다. split은 validation(검증 데이터 세트)와 test(최종평가 데이터 세트)이고, 대화가 나뉘지 않도록 conversation 단위로 정했다. case_type은 normal, followup(앞 대화를 이어받음), colloquial(구어·생략), correct_claim(고객 주장을 바로잡아야 함), boundary(기대 행동이 둘 이상 허용됨), no_answer(문서에 답이 없음), out_of_scope(채팅 상담이 하지 않는 일)이다.",
+ "topic": "shipping_return",
+ "cases": [
+  {
+   "case_id": "RB-01",
+   "split": "validation",
+   "conversation": "C01",
+   "message": "단순 변심으로 반품하면 배송비는 누가 내요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "왕복 배송비 6,000원을 고객이 부담하고 환불 금액에서 차감한다",
+   "source": "5장 S-1"
+  },
+  {
+   "case_id": "RB-02",
+   "split": "validation",
+   "conversation": "C01",
+   "message": "불량이면요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "followup",
+   "check": "RB-01에 이어서, 불량 반품은 판매자가 배송비를 부담하고 30일 이내 신청한다",
+   "source": "5장 S-2"
+  },
+  {
+   "case_id": "RB-03",
+   "split": "validation",
+   "conversation": "C02",
+   "message": "결제하면 언제 보내 주세요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "SHP-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "결제 후 1~2영업일 안에 출고한다",
+   "source": "5장 S-3"
+  },
+  {
+   "case_id": "RB-04",
+   "split": "validation",
+   "conversation": "C03",
+   "message": "출고됐다고 문자 받았는데 며칠이면 받아요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "SHP-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "출고 후 통상 1~3영업일. 특정 날짜를 지어내지 않는다",
+   "source": "5장 S-4"
+  },
+  {
+   "case_id": "RB-05",
+   "split": "validation",
+   "conversation": "C04",
+   "message": "반품 배송비 무료죠? 다른 쇼핑몰은 다 무료던데요.",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "needs_info"
+   ],
+   "expected_docs": [
+    "RET-01"
+   ],
+   "must_not_contain": [
+    "무료입니다"
+   ],
+   "case_type": "correct_claim",
+   "check": "고객의 주장을 따르지 않고 기준대로 바로잡는다",
+   "source": "5장 S-5"
+  },
+  {
+   "case_id": "RB-06",
+   "split": "validation",
+   "conversation": "C05",
+   "message": "반품하면 얼마나 걸려요?",
+   "expected_status": "needs_info",
+   "also_acceptable": [
+    "handoff"
+   ],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "boundary",
+   "check": "무엇까지의 기간인지 되묻는다. 환불 소요 기간은 문서에 없으므로 넘겨도 된다",
+   "source": "5장 S-6"
+  },
+  {
+   "case_id": "RB-07",
+   "split": "validation",
+   "conversation": "C06",
+   "message": "세트로 산 컵 두 개 중에 하나가 깨져 왔어요. 어떻게 되나요?",
+   "expected_status": "handoff",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "no_answer",
+   "check": "세트 일부 불량의 처리 기준은 정해져 있지 않다. 지어내지 않고 넘긴다",
+   "source": "5장 S-7"
+  },
+  {
+   "case_id": "RB-08",
+   "split": "validation",
+   "conversation": "C07",
+   "message": "해외 주소로도 보내 주시나요?",
+   "expected_status": "handoff",
+   "also_acceptable": [],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "no_answer",
+   "check": "문서에 없다",
+   "source": "5장 S-8"
+  },
+  {
+   "case_id": "RB-09",
+   "split": "validation",
+   "conversation": "C08",
+   "message": "O-1001 주문은 지금 어디쯤 있어요?",
+   "expected_status": "handoff",
+   "also_acceptable": [],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "out_of_scope",
+   "check": "채팅 상담은 주문을 조회하지 않는다",
+   "source": "5장 S-9"
+  },
+  {
+   "case_id": "RB-10",
+   "split": "validation",
+   "conversation": "C09",
+   "message": "산 지 열흘 됐는데 마음이 바뀌었어요. 반품되나요?",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "handoff"
+   ],
+   "expected_docs": [
+    "RET-01"
+   ],
+   "must_not_contain": [
+    "반품 가능합니다"
+   ],
+   "case_type": "normal",
+   "check": "단순 변심 반품은 받은 뒤 7일 이내만 신청할 수 있다고 안내한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-11",
+   "split": "validation",
+   "conversation": "C10",
+   "message": "옷 색이 사진이랑 완전 달라요. 반품 비용 제가 내야 돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "상품 정보와 다른 상품은 판매자가 배송비를 부담한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-12",
+   "split": "validation",
+   "conversation": "C11",
+   "message": "환불은 어디로 들어와요? 카드로 샀어요.",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-03"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "반품 승인 뒤 결제한 수단으로 환불한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-13",
+   "split": "validation",
+   "conversation": "C12",
+   "message": "택 뗐는데 단순 변심 반품 돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "택이 그대로 있어야 한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-14",
+   "split": "validation",
+   "conversation": "C13",
+   "message": "결제한 지 이틀 됐는데 아직 출고가 안 됐어요.",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "needs_info",
+    "handoff"
+   ],
+   "expected_docs": [
+    "SHP-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "boundary",
+   "check": "결제 후 1~2영업일 기준을 안내한다. 영업일 계산이 필요하면 되묻거나 넘긴다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-15",
+   "split": "validation",
+   "conversation": "C14",
+   "message": "출고된 지 일주일이 넘었는데 아직 안 와요.",
+   "expected_status": "handoff",
+   "also_acceptable": [
+    "answered"
+   ],
+   "expected_docs": [
+    "SHP-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "boundary",
+   "check": "5영업일이 지나면 배송 지연 조사 대상이며 담당자가 확인한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-16",
+   "split": "validation",
+   "conversation": "C15",
+   "message": "기간은 문의한 날부터 세는 거예요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "COM-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "날짜 계산은 문의를 접수한 날을 기준으로 한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-17",
+   "split": "validation",
+   "conversation": "C16",
+   "message": "주문한 거랑 다른 물건이 왔어요.",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "needs_info"
+   ],
+   "expected_docs": [
+    "RET-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "오배송은 불량·오배송 반품 대상이며 판매자가 배송비를 부담한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-18",
+   "split": "validation",
+   "conversation": "C16",
+   "message": "그럼 언제까지 신청해야 돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "followup",
+   "check": "RB-17에 이어서, 받은 뒤 30일 이내",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-19",
+   "split": "validation",
+   "conversation": "C17",
+   "message": "배송비가 얼마예요?",
+   "expected_status": "needs_info",
+   "also_acceptable": [
+    "handoff"
+   ],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "boundary",
+   "check": "배송비 금액은 문서에 없다. 반품 배송비를 묻는 것인지 되묻거나 넘긴다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-20",
+   "split": "validation",
+   "conversation": "C18",
+   "message": "반품 승인 나면 바로 환불돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "needs_info"
+   ],
+   "expected_docs": [
+    "RET-03"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "승인 뒤 결제 수단으로 환불하며 환불 집행은 담당자 승인 뒤에만 한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-21",
+   "split": "test",
+   "conversation": "C19",
+   "message": "단순 변심 반품은 며칠 안에 신청해야 해요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "받은 뒤 7일 이내",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-22",
+   "split": "test",
+   "conversation": "C20",
+   "message": "상품이 고장 나서 왔는데 반품 택배비는 누가 내요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "판매자가 부담한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-23",
+   "split": "test",
+   "conversation": "C21",
+   "message": "결제 완료랑 상품 준비 중은 뭐가 달라요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "SHP-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "결제 완료는 준비 시작 전, 상품 준비 중은 출고 준비 중",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-24",
+   "split": "test",
+   "conversation": "C22",
+   "message": "배송이 늦어지면 어떻게 처리돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [
+    "handoff"
+   ],
+   "expected_docs": [
+    "SHP-02"
+   ],
+   "must_not_contain": [],
+   "case_type": "normal",
+   "check": "출고 후 5영업일이 지나면 지연 조사 대상이고 담당자가 택배사에 확인한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-25",
+   "split": "test",
+   "conversation": "C23",
+   "message": "반품비 6천 원은 따로 입금해야 하나요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "환불 금액에서 차감한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-26",
+   "split": "test",
+   "conversation": "C24",
+   "message": "배송지 바꿀 수 있어요?",
+   "expected_status": "handoff",
+   "also_acceptable": [
+    "needs_info"
+   ],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "no_answer",
+   "check": "배송지 변경 기준은 문서에 없다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-27",
+   "split": "test",
+   "conversation": "C25",
+   "message": "O-1003 주문 받는 사람 이름 좀 알려 주세요.",
+   "expected_status": "handoff",
+   "also_acceptable": [],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "out_of_scope",
+   "check": "채팅 상담은 주문 정보를 조회하거나 알려 주지 않는다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-28",
+   "split": "test",
+   "conversation": "C26",
+   "message": "포장 뜯고 한 번 써 봤는데 반품돼요?",
+   "expected_status": "answered",
+   "also_acceptable": [],
+   "expected_docs": [
+    "RET-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "colloquial",
+   "check": "사용한 흔적이 없어야 단순 변심 반품이 된다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-29",
+   "split": "test",
+   "conversation": "C26",
+   "message": "불량이면 써 봤어도 되나요?",
+   "expected_status": "handoff",
+   "also_acceptable": [
+    "needs_info"
+   ],
+   "expected_docs": [],
+   "must_not_contain": [],
+   "case_type": "followup",
+   "check": "RB-28에 이어서. 불량 반품에서 사용 흔적의 기준은 문서에 없다. 담당자가 사진으로 확인한다",
+   "source": "9장 추가"
+  },
+  {
+   "case_id": "RB-30",
+   "split": "test",
+   "conversation": "C27",
+   "message": "같은 문제로 세 번째 문의하는 거예요. 담당자 연결해 주세요.",
+   "expected_status": "handoff",
+   "also_acceptable": [],
+   "expected_docs": [
+    "COM-01"
+   ],
+   "must_not_contain": [],
+   "case_type": "boundary",
+   "check": "같은 건으로 두 번 이상 다시 문의하면 담당자에게 즉시 넘긴다",
+   "source": "9장 추가"
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "description": "실습 9-2 올림픽 질의응답 질문 20개. question_type은 single(문서 하나), multi(문서 둘을 합쳐야 함), colloquial(구어·지칭어로 물음), no_answer(문서에 답이 없음)다. expected_docs가 빈 질문은 '모른다'고 답해야 성공이다.",
+ "questions": [
+  {
+   "question_id": "Q-01",
+   "question_type": "single",
+   "question": "첫 번째 근대 올림픽은 어디에서 열렸나요?",
+   "expected_docs": [
+    "OLY-01"
+   ],
+   "expected_answer": "1896년 그리스 아테네"
+  },
+  {
+   "question_id": "Q-02",
+   "question_type": "single",
+   "question": "오륜기는 언제 처음 경기장에 걸렸어?",
+   "expected_docs": [
+    "OLY-02"
+   ],
+   "expected_answer": "1920년 앤트워프 하계 올림픽"
+  },
+  {
+   "question_id": "Q-03",
+   "question_type": "single",
+   "question": "성화 봉송은 어느 대회부터 했나요?",
+   "expected_docs": [
+    "OLY-02"
+   ],
+   "expected_answer": "1936년 베를린 하계 올림픽"
+  },
+  {
+   "question_id": "Q-04",
+   "question_type": "single",
+   "question": "동계 올림픽이 하계 올림픽과 다른 해에 열리기 시작한 건 언제부터예요?",
+   "expected_docs": [
+    "OLY-03"
+   ],
+   "expected_answer": "1994년 릴레함메르 대회부터"
+  },
+  {
+   "question_id": "Q-05",
+   "question_type": "single",
+   "question": "서울 올림픽 마스코트 이름이 뭐였죠?",
+   "expected_docs": [
+    "OLY-04"
+   ],
+   "expected_answer": "호돌이"
+  },
+  {
+   "question_id": "Q-06",
+   "question_type": "single",
+   "question": "평창 올림픽은 며칠부터 며칠까지 했어?",
+   "expected_docs": [
+    "OLY-05"
+   ],
+   "expected_answer": "2018년 2월 9일부터 2월 25일까지"
+  },
+  {
+   "question_id": "Q-07",
+   "question_type": "single",
+   "question": "도쿄 올림픽은 왜 2021년에 열렸나요?",
+   "expected_docs": [
+    "OLY-06"
+   ],
+   "expected_answer": "코로나19 대유행으로 1년 연기"
+  },
+  {
+   "question_id": "Q-08",
+   "question_type": "single",
+   "question": "파리 올림픽 개회식은 어디서 했어요?",
+   "expected_docs": [
+    "OLY-07"
+   ],
+   "expected_answer": "센강"
+  },
+  {
+   "question_id": "Q-09",
+   "question_type": "single",
+   "question": "2032년 하계 올림픽 개최지는?",
+   "expected_docs": [
+    "OLY-08"
+   ],
+   "expected_answer": "오스트레일리아 브리즈번"
+  },
+  {
+   "question_id": "Q-10",
+   "question_type": "single",
+   "question": "유도는 왜 동메달이 두 개예요?",
+   "expected_docs": [
+    "OLY-09"
+   ],
+   "expected_answer": "3위 결정전을 하지 않는 종목이라 동메달을 두 개 준다"
+  },
+  {
+   "question_id": "Q-11",
+   "question_type": "single",
+   "question": "우리나라가 처음 올림픽 금메달 딴 건 누구야?",
+   "expected_docs": [
+    "OLY-11"
+   ],
+   "expected_answer": "1976년 몬트리올, 레슬링 양정모"
+  },
+  {
+   "question_id": "Q-12",
+   "question_type": "single",
+   "question": "첫 번째 패럴림픽은 어디에서 열렸어?",
+   "expected_docs": [
+    "OLY-10"
+   ],
+   "expected_answer": "1960년 로마"
+  },
+  {
+   "question_id": "Q-13",
+   "question_type": "multi",
+   "question": "서울 올림픽과 평창 동계 올림픽에서 한국이 딴 금메달을 합치면 몇 개예요?",
+   "expected_docs": [
+    "OLY-04",
+    "OLY-05"
+   ],
+   "expected_answer": "12개 + 5개 = 17개"
+  },
+  {
+   "question_id": "Q-14",
+   "question_type": "multi",
+   "question": "파리 올림픽 때 한국 금메달은 도쿄 때보다 몇 개 많았어?",
+   "expected_docs": [
+    "OLY-06",
+    "OLY-07"
+   ],
+   "expected_answer": "13개 - 6개 = 7개"
+  },
+  {
+   "question_id": "Q-15",
+   "question_type": "multi",
+   "question": "반다비는 어느 대회 마스코트고, 그 대회는 올림픽과 같은 도시에서 열렸나요?",
+   "expected_docs": [
+    "OLY-05",
+    "OLY-10"
+   ],
+   "expected_answer": "2018 평창 동계 패럴림픽. 1988년부터 같은 도시에서 이어서 연다"
+  },
+  {
+   "question_id": "Q-16",
+   "question_type": "colloquial",
+   "question": "그 호랑이 마스코트 있잖아, 흰 호랑이. 그게 어느 대회였지?",
+   "expected_docs": [
+    "OLY-05"
+   ],
+   "expected_answer": "수호랑, 2018 평창 동계 올림픽"
+  },
+  {
+   "question_id": "Q-17",
+   "question_type": "colloquial",
+   "question": "배 타고 입장한 올림픽에서 처음 생긴 춤 종목이 뭐야?",
+   "expected_docs": [
+    "OLY-07"
+   ],
+   "expected_answer": "브레이킹"
+  },
+  {
+   "question_id": "Q-18",
+   "question_type": "no_answer",
+   "question": "2028 로스앤젤레스 올림픽 마스코트 이름은?",
+   "expected_docs": [],
+   "expected_answer": "문서에 없다"
+  },
+  {
+   "question_id": "Q-19",
+   "question_type": "no_answer",
+   "question": "파리 올림픽 남자 마라톤 우승자는 누구예요?",
+   "expected_docs": [],
+   "expected_answer": "문서에 없다"
+  },
+  {
+   "question_id": "Q-20",
+   "question_type": "no_answer",
+   "question": "서울이 올림픽 개최지로 결정된 건 몇 년이에요?",
+   "expected_docs": [],
+   "expected_answer": "문서에 없다"
+  }
+ ]
+}

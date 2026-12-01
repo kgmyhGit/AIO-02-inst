@@ -1,0 +1,54 @@
+{
+  "name": "09 리랭커 확인",
+  "nodes": [
+    {
+      "id": "36e84d1b-4026-5cb0-bd01-4f3b26c0e321",
+      "name": "시작",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "49d58192-857f-569b-9f49-219fec6c1a93",
+      "name": "리랭커 호출",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://reranker/rerank",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"query\": \"반품하면 배송비는 누가 내나요?\",\n  \"texts\": [\n    \"단순 변심으로 반품하는 경우 왕복 배송비 6,000원은 고객이 부담한다.\",\n    \"결제가 끝난 주문은 1~2영업일 안에 출고된다.\",\n    \"상품이 불량이면 반품 배송비는 판매자가 부담한다.\"\n  ]\n}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "시작": {
+      "main": [
+        [
+          {
+            "node": "리랭커 호출",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

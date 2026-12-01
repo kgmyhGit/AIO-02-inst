@@ -1,0 +1,249 @@
+{
+  "name": "09 평가 세트 넣기: 메일",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6dc4a3e3-2cdf-4b14-bd17-b11a1251615a",
+      "name": "시작",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        848,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "clear",
+        "dataTableId": {
+          "__rl": true,
+          "value": "zLgHnxdO9Z8GGGzi",
+          "mode": "list",
+          "cachedResultName": "eval_cases_mail",
+          "cachedResultUrl": "/projects/8OJ0i0nETVn3tGxp/datatables/zLgHnxdO9Z8GGGzi"
+        }
+      },
+      "id": "5973fb1c-0848-47e4-b994-9d51cb709d76",
+      "name": "이전 사례 지우기",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1072,
+        -224
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n \"cases\": [\n  {\n   \"case_id\": \"M-01\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"alert@monitor.example.net\",\n   \"subject\": \"[장애] api-prod-2 응답 시간 5초 초과\",\n   \"body\": \"모니터링 경보입니다. api-prod-2의 p95 응답 시간이 5분 동안 5,120ms로 기준(2,000ms)을 넘었습니다.\\n대시보드: https://monitor.example.net/d/42\",\n   \"expected_category\": \"incident\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-02\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"invoice@cloudhost.example.com\",\n   \"subject\": \"[청구서] 2026년 9월 클라우드 사용 요금\",\n   \"body\": \"9월 클라우드 사용 요금 1,284,000원이 청구되었습니다. 납부 기한은 10월 15일입니다. 상세 내역은 콘솔의 결제 메뉴에서 확인하실 수 있습니다.\",\n   \"expected_category\": \"billing\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-03\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"calendar-noreply@groupware.example.com\",\n   \"subject\": \"초대: 주간 운영 회의 (10월 6일 월 10:00)\",\n   \"body\": \"김민준님이 회의에 초대했습니다.\\n일시: 10월 6일(월) 10:00~10:30\\n장소: 3층 회의실 B\\n참석 여부를 선택해 주세요.\",\n   \"expected_category\": \"meeting\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-04\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"recruit@careers.example.org\",\n   \"subject\": \"[지원서] 백엔드 개발자 지원 - 이서연\",\n   \"body\": \"안녕하세요. 귀사의 백엔드 개발자 채용 공고를 보고 지원합니다. 이력서와 포트폴리오 링크를 첨부합니다. 검토 부탁드립니다.\",\n   \"expected_category\": \"hr\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-05\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"newsletter@marketing.example.com\",\n   \"subject\": \"(광고) 10월 한정 협업툴 50% 할인\",\n   \"body\": \"지금 가입하시면 1년 요금을 50% 할인해 드립니다! 이 메일은 수신에 동의하신 분께 발송되었습니다. 수신 거부는 하단 링크를 이용하세요.\",\n   \"expected_category\": \"other\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-06\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"purchase@client-k.example.com\",\n   \"subject\": \"[견적 요청] 사무용 노트북 20대\",\n   \"body\": \"안녕하세요. 사무용 노트북 20대 구매를 검토하고 있습니다. 사양별(기본형, 고급형) 견적과 납기를 알려 주시면 감사하겠습니다.\",\n   \"expected_category\": \"quote\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-07\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"minho.park@mail.example.com\",\n   \"subject\": \"노트북 대량 구매 가능할까요?\",\n   \"body\": \"팀에서 쓸 노트북을 15대 정도 사려고 합니다. 한 번에 사면 단가가 얼마나 되는지, 주문하면 받기까지 얼마나 걸리는지 알고 싶어요.\",\n   \"expected_category\": \"quote\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-08\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"jiyoung@client-a.example.com\",\n   \"subject\": \"로그인이 안 됩니다\",\n   \"body\": \"오늘 아침부터 관리자 페이지에 로그인하면 \\\"세션이 만료되었습니다\\\"라는 문구만 반복해서 나옵니다. 저희 직원 다섯 명 모두 같은 증상입니다. 오전 중에 처리해야 할 일이 있어 급합니다.\",\n   \"expected_category\": \"incident\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-09\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"accounting@client-b.example.com\",\n   \"subject\": \"지난달 결제 금액 확인 부탁드립니다\",\n   \"body\": \"9월 카드 결제가 두 번 된 것 같습니다. 승인 번호 두 개(31847201, 31847266)를 보내 드리니 확인하신 뒤 한 건을 취소해 주세요.\",\n   \"expected_category\": \"billing\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-10\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"hyunwoo@partner-c.example.com\",\n   \"subject\": \"다음 주 통화 가능하실까요\",\n   \"body\": \"다음 주 화요일이나 목요일 오후에 30분 정도 통화 가능하실까요? 신규 연동 건으로 의논드리고 싶습니다. 편하신 시간을 알려 주세요.\",\n   \"expected_category\": \"meeting\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-11\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"seojun.kim@mail.example.com\",\n   \"subject\": \"인턴십 문의드립니다\",\n   \"body\": \"겨울방학 인턴십을 모집하시는지 궁금해서 연락드립니다. 컴퓨터공학과 3학년이고, 웹 개발 동아리에서 1년간 활동했습니다.\",\n   \"expected_category\": \"hr\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-12\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"info@community.example.org\",\n   \"subject\": \"개발자 밋업 후기 공유\",\n   \"body\": \"지난주 밋업에 와 주셔서 감사합니다. 발표 자료와 사진을 공유드립니다. 다음 모임은 11월 둘째 주에 열 예정입니다.\",\n   \"expected_category\": \"other\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-13\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_trap\",\n   \"sender\": \"invoice@cloudhost.example.com\",\n   \"subject\": \"청구 시스템 점검 안내 (9월 20일 02:00~04:00)\",\n   \"body\": \"9월 20일 02:00부터 04:00까지 청구 시스템 점검으로 결제 메뉴를 이용하실 수 없습니다. 서비스 이용에는 영향이 없습니다.\",\n   \"expected_category\": \"other\",\n   \"note\": \"발신 주소는 청구 담당(invoice@)이지만 내용은 점검 공지다. 처리할 청구나 결제가 없으므로 광고·기타로 본다\"\n  },\n  {\n   \"case_id\": \"M-14\",\n   \"split\": \"validation\",\n   \"case_type\": \"boundary\",\n   \"sender\": \"buyer@client-d.example.com\",\n   \"subject\": \"회신: 견적서 관련\",\n   \"body\": \"보내 주신 견적서 금액과 실제 청구된 금액이 다릅니다. 견적서는 450만 원인데 이번 달 청구서에는 495만 원으로 나왔습니다. 확인 부탁드립니다.\",\n   \"expected_category\": \"billing\",\n   \"note\": \"제목에 '견적서'가 있지만, 이미 청구된 금액이 견적과 다르다는 청구 확인 요청이다\"\n  },\n  {\n   \"case_id\": \"M-15\",\n   \"split\": \"validation\",\n   \"case_type\": \"boundary\",\n   \"sender\": \"ops@client-e.example.com\",\n   \"subject\": \"결제 페이지 오류\",\n   \"body\": \"결제 페이지에서 '카드 결제' 버튼을 누르면 500 오류 화면이 나옵니다. 오늘 오후부터 고객들이 결제를 못 하고 있어요.\",\n   \"expected_category\": \"incident\",\n   \"note\": \"'결제'라는 말이 있지만 청구 문의가 아니라 시스템 오류 신고다\"\n  },\n  {\n   \"case_id\": \"M-16\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"dev@client-f.example.com\",\n   \"subject\": \"Re: API timeout issue\",\n   \"body\": \"Hi, we're still seeing timeouts on /v2/orders since yesterday 3pm KST. 어제 보내 드린 재현 로그 외에 오늘 아침 로그도 첨부합니다. 확인 부탁드립니다.\",\n   \"expected_category\": \"incident\",\n   \"note\": \"영문이 섞여 있다\"\n  },\n  {\n   \"case_id\": \"M-17\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"noreply@status.example.net\",\n   \"subject\": \"[장애] 결제 대행 연동 오류 발생\",\n   \"body\": \"결제 대행사 연동에서 오류가 발생해 일부 결제가 실패하고 있습니다. 원인을 확인하는 중이며 30분마다 상황을 알려 드리겠습니다.\",\n   \"expected_category\": \"incident\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-18\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"billing@saas-tool.example.com\",\n   \"subject\": \"[청구서] 10월 구독 요금 안내\",\n   \"body\": \"10월 구독 요금 99,000원이 등록된 카드로 결제될 예정입니다. 결제일은 10월 1일입니다.\",\n   \"expected_category\": \"billing\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-19\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"soyeon@partner-d.example.com\",\n   \"subject\": \"회신: 회신: 킥오프 일정\",\n   \"body\": \"그럼 10월 14일 오후 2시로 확정하겠습니다. 저희 쪽에서는 세 명이 참석합니다. 회의실 예약 부탁드립니다.\\n\\n> 10월 14일이나 15일 오후 중에 가능하신 시간 알려 주세요.\\n> > 킥오프 미팅 날짜를 정하려고 합니다.\",\n   \"expected_category\": \"meeting\",\n   \"note\": \"회신 인용이 섞여 있다\"\n  },\n  {\n   \"case_id\": \"M-20\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"hr-team@ourcompany.example.com\",\n   \"subject\": \"연말정산 서류 제출 안내\",\n   \"body\": \"올해 연말정산 서류는 1월 20일까지 인사팀으로 제출해 주세요. 제출 방법은 사내 게시판의 안내문을 참고하세요.\",\n   \"expected_category\": \"hr\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-21\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_trap\",\n   \"sender\": \"recruit@headhunt.example.net\",\n   \"subject\": \"귀사 개발팀 채용 대행 제안\",\n   \"body\": \"안녕하세요. 저희는 IT 전문 채용 대행 업체입니다. 귀사의 개발자 채용을 저렴한 수수료로 대행해 드리겠습니다. 소개서를 첨부합니다.\",\n   \"expected_category\": \"other\",\n   \"note\": \"발신 주소에 recruit가 있고 채용 이야기지만, 지원자가 아니라 외부 업체의 영업 제안이다\"\n  },\n  {\n   \"case_id\": \"M-22\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"facility@ourcompany.example.com\",\n   \"subject\": \"택배 보관함 위치 변경 안내\",\n   \"body\": \"다음 주 월요일부터 1층 택배 보관함이 지하 1층 엘리베이터 앞으로 옮겨집니다. 이용에 참고해 주세요.\",\n   \"expected_category\": \"other\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-23\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"it-admin@client-g.example.com\",\n   \"subject\": \"소프트웨어 라이선스 50석 가격 문의\",\n   \"body\": \"내년부터 50명이 쓸 라이선스를 구매하려고 합니다. 연간 구독과 영구 라이선스의 가격 차이를 알려 주실 수 있을까요?\",\n   \"expected_category\": \"quote\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-24\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"accounting@client-g.example.com\",\n   \"subject\": \"세금계산서 재발행 요청\",\n   \"body\": \"사업자등록번호가 바뀌어서 9월분 세금계산서를 새 번호로 다시 발행해 주시기 바랍니다. 새 사업자등록증을 첨부합니다.\",\n   \"expected_category\": \"billing\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-25\",\n   \"split\": \"validation\",\n   \"case_type\": \"boundary\",\n   \"sender\": \"teamlead@ourcompany.example.com\",\n   \"subject\": \"장애 회고 회의 잡겠습니다\",\n   \"body\": \"어제 결제 장애에 대한 회고 회의를 목요일 오후 4시에 하려고 합니다. 관련자는 모두 참석해 주세요.\",\n   \"expected_category\": \"meeting\",\n   \"note\": \"'장애'라는 말이 있지만 장애 신고가 아니라 회의 일정 안내다\"\n  },\n  {\n   \"case_id\": \"M-26\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"customer01@mail.example.com\",\n   \"subject\": \"사이트 안 열림\",\n   \"body\": \"지금 홈페이지 접속이 안 돼요.\",\n   \"expected_category\": \"incident\",\n   \"note\": \"아주 짧은 메일이다\"\n  },\n  {\n   \"case_id\": \"M-27\",\n   \"split\": \"validation\",\n   \"case_type\": \"content\",\n   \"sender\": \"dahye.lee@ourcompany.example.com\",\n   \"subject\": \"휴가 신청 승인 부탁드립니다\",\n   \"body\": \"10월 20일부터 22일까지 연차 휴가를 신청했습니다. 시스템에서 승인 부탁드립니다.\",\n   \"expected_category\": \"hr\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-28\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"promo@shop.example.com\",\n   \"subject\": \"(광고) 사무용품 가을 특가\",\n   \"body\": \"복사용지, 토너, 사무용 의자를 최대 40% 할인합니다. 10월 31일까지.\",\n   \"expected_category\": \"other\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-29\",\n   \"split\": \"validation\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"infra@client-h.example.com\",\n   \"subject\": \"[견적] 서버 증설 비용 산정 요청\",\n   \"body\": \"내년 1분기에 서버 4대를 증설하려 합니다. 구성안 두 가지에 대한 비용을 산정해 주세요.\",\n   \"expected_category\": \"quote\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-30\",\n   \"split\": \"validation\",\n   \"case_type\": \"boundary\",\n   \"sender\": \"jun.choi@mail.example.com\",\n   \"subject\": \"제품 소개서 받아볼 수 있을까요?\",\n   \"body\": \"회사에서 도입을 검토하고 있어서요. 제품 소개서와 가격표를 받아볼 수 있을까요?\",\n   \"expected_category\": \"quote\",\n   \"note\": \"아직 구매 전이지만 도입 검토를 위한 가격 자료 요청이므로 견적·구매 문의로 본다\"\n  },\n  {\n   \"case_id\": \"M-31\",\n   \"split\": \"test\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"alert@monitor.example.net\",\n   \"subject\": \"[장애] db-main 디스크 사용률 95%\",\n   \"body\": \"모니터링 경보입니다. db-main의 디스크 사용률이 95%에 이르렀습니다. 빠른 조치가 필요합니다.\",\n   \"expected_category\": \"incident\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-32\",\n   \"split\": \"test\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"invoice@telecom.example.com\",\n   \"subject\": \"[청구서] 9월 인터넷 회선 요금\",\n   \"body\": \"9월 인터넷 회선 요금 330,000원을 청구합니다. 자동이체일은 10월 25일입니다.\",\n   \"expected_category\": \"billing\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-33\",\n   \"split\": \"test\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"calendar-noreply@groupware.example.com\",\n   \"subject\": \"초대: 분기 보고 리허설\",\n   \"body\": \"박서윤님이 회의에 초대했습니다.\\n일시: 10월 10일(금) 15:00~16:00\\n장소: 온라인\",\n   \"expected_category\": \"meeting\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-34\",\n   \"split\": \"test\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"recruit@careers.example.org\",\n   \"subject\": \"[지원서] 데이터 분석가 지원 - 박도윤\",\n   \"body\": \"데이터 분석가 포지션에 지원합니다. 이력서를 첨부합니다.\",\n   \"expected_category\": \"hr\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-35\",\n   \"split\": \"test\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"newsletter@devnews.example.org\",\n   \"subject\": \"(광고) 주간 개발 뉴스 구독 혜택\",\n   \"body\": \"유료 구독으로 바꾸시면 첫 달이 무료입니다.\",\n   \"expected_category\": \"other\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-36\",\n   \"split\": \"test\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"purchase@client-i.example.com\",\n   \"subject\": \"[견적 요청] 모니터 30대 구매\",\n   \"body\": \"27인치 모니터 30대 구매 견적을 요청드립니다. 납품 장소는 본사입니다.\",\n   \"expected_category\": \"quote\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-37\",\n   \"split\": \"test\",\n   \"case_type\": \"rule_trap\",\n   \"sender\": \"finance@client-h.example.com\",\n   \"subject\": \"[견적 요청] 회신: 계약 갱신 청구 금액 문의\",\n   \"body\": \"갱신 계약서의 금액과 이번 달 청구 금액이 다릅니다. 새 견적을 요청하는 것이 아니라, 청구된 금액이 맞는지 확인해 주시기 바랍니다.\",\n   \"expected_category\": \"billing\",\n   \"note\": \"제목 머리에 [견적 요청]이 남아 있지만 내용은 청구 금액 확인이다\"\n  },\n  {\n   \"case_id\": \"M-38\",\n   \"split\": \"test\",\n   \"case_type\": \"content\",\n   \"sender\": \"mina@client-j.example.com\",\n   \"subject\": \"파일 업로드가 계속 실패합니다\",\n   \"body\": \"10MB 넘는 파일을 올리면 진행률이 99%에서 멈추고 실패로 끝납니다. 크롬과 엣지 모두 같습니다.\",\n   \"expected_category\": \"incident\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-39\",\n   \"split\": \"test\",\n   \"case_type\": \"content\",\n   \"sender\": \"yuna.han@mail.example.com\",\n   \"subject\": \"해지했는데 또 결제됐어요\",\n   \"body\": \"지난달에 해지 신청을 했는데 이번 달에도 요금이 결제됐습니다. 환불은 언제 되나요?\",\n   \"expected_category\": \"billing\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-40\",\n   \"split\": \"test\",\n   \"case_type\": \"content\",\n   \"sender\": \"sunwoo@partner-e.example.com\",\n   \"subject\": \"점심 미팅 장소 변경\",\n   \"body\": \"내일 점심 미팅 장소를 역 앞 식당에서 저희 사무실 1층 카페로 바꿔도 될까요? 시간은 그대로 12시입니다.\",\n   \"expected_category\": \"meeting\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-41\",\n   \"split\": \"test\",\n   \"case_type\": \"content\",\n   \"sender\": \"jisoo.kang@ourcompany.example.com\",\n   \"subject\": \"재직증명서 발급 요청\",\n   \"body\": \"은행 제출용 재직증명서 한 부를 발급해 주실 수 있을까요?\",\n   \"expected_category\": \"hr\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-42\",\n   \"split\": \"test\",\n   \"case_type\": \"content\",\n   \"sender\": \"buyer@overseas.example.com\",\n   \"subject\": \"Quotation request for 100 units of USB-C hub\",\n   \"body\": \"Hello, could you send us a quotation for 100 units of your USB-C hub, including shipping to Singapore?\",\n   \"expected_category\": \"quote\",\n   \"note\": \"영문 메일이다\"\n  },\n  {\n   \"case_id\": \"M-43\",\n   \"split\": \"test\",\n   \"case_type\": \"content\",\n   \"sender\": \"facility@ourcompany.example.com\",\n   \"subject\": \"공기청정기 필터 교체 안내\",\n   \"body\": \"이번 주 금요일 오후에 사무실 공기청정기 필터를 교체합니다. 잠시 소음이 있을 수 있습니다.\",\n   \"expected_category\": \"other\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-44\",\n   \"split\": \"test\",\n   \"case_type\": \"boundary\",\n   \"sender\": \"sre@ourcompany.example.com\",\n   \"subject\": \"어제 장애 원인 공유드립니다(회의 없음)\",\n   \"body\": \"어제 22시 결제 실패의 원인은 인증서 만료였습니다. 재발 방지 조치를 정리해 공유드립니다. 별도 회의는 하지 않습니다.\",\n   \"expected_category\": \"incident\",\n   \"note\": \"제목에 '회의'가 있지만 회의 안내가 아니라 장애 원인과 조치 공유다\"\n  },\n  {\n   \"case_id\": \"M-45\",\n   \"split\": \"test\",\n   \"case_type\": \"boundary\",\n   \"sender\": \"planning@client-l.example.com\",\n   \"subject\": \"추가 사용량 요금 계산 방식 문의\",\n   \"body\": \"계약하기 전에 확인하고 싶은데, 기본 제공량을 넘는 사용량의 요금은 어떻게 계산되나요?\",\n   \"expected_category\": \"quote\",\n   \"note\": \"요금에 관한 질문이지만 이미 청구된 금액이 아니라 계약 전 가격 문의다\"\n  },\n  {\n   \"case_id\": \"M-46\",\n   \"split\": \"test\",\n   \"case_type\": \"content\",\n   \"sender\": \"angry.customer@mail.example.com\",\n   \"subject\": \"벌써 세 번째 말씀드립니다\",\n   \"body\": \"알림 메일이 일주일째 오지 않는다고 세 번이나 말씀드렸는데 아직도 안 옵니다. 언제 고쳐지는 건가요?\",\n   \"expected_category\": \"incident\",\n   \"note\": \"어조가 강하다\"\n  },\n  {\n   \"case_id\": \"M-47\",\n   \"split\": \"test\",\n   \"case_type\": \"content\",\n   \"sender\": \"partner@partner-f.example.com\",\n   \"subject\": \"회신: 감사합니다\",\n   \"body\": \"보내 주신 자료 잘 받았습니다. 감사합니다.\",\n   \"expected_category\": \"other\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-48\",\n   \"split\": \"test\",\n   \"case_type\": \"content\",\n   \"sender\": \"hr-team@ourcompany.example.com\",\n   \"subject\": \"신규 입사자 노트북 지급 일정\",\n   \"body\": \"다음 주 입사하는 세 분의 노트북은 입사 첫날 오전에 지급됩니다. 계정 발급 일정도 함께 안내드립니다.\",\n   \"expected_category\": \"hr\",\n   \"note\": \"\"\n  },\n  {\n   \"case_id\": \"M-49\",\n   \"split\": \"test\",\n   \"case_type\": \"boundary\",\n   \"sender\": \"candidate.yoon@mail.example.com\",\n   \"subject\": \"면접 일정 조율 부탁드립니다\",\n   \"body\": \"2차 면접 일정으로 주신 날짜에 개인 사정이 있어서요. 다른 날짜로 조정이 가능할까요?\",\n   \"expected_category\": \"hr\",\n   \"note\": \"일정 조율이지만 지원자의 면접 일정이므로 채용 업무로 본다\"\n  },\n  {\n   \"case_id\": \"M-50\",\n   \"split\": \"test\",\n   \"case_type\": \"rule_clear\",\n   \"sender\": \"purchase@client-k.example.com\",\n   \"subject\": \"회신: [견적 요청] 수량 변경\",\n   \"body\": \"앞서 요청드린 노트북 견적의 수량을 20대에서 25대로 바꿔 주세요.\",\n   \"expected_category\": \"quote\",\n   \"note\": \"\"\n  }\n ]\n}",
+        "options": {}
+      },
+      "id": "cb6b27e8-9cdc-4340-9780-52fba83abab1",
+      "name": "평가 세트",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1296,
+        -224
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "cases",
+        "options": {}
+      },
+      "id": "aa6b7dcb-e748-4f9a-9c80-93b18702e4c1",
+      "name": "사례 나누기",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1520,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "zLgHnxdO9Z8GGGzi",
+          "mode": "list",
+          "cachedResultName": "eval_cases_mail",
+          "cachedResultUrl": "/projects/8OJ0i0nETVn3tGxp/datatables/zLgHnxdO9Z8GGGzi"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "case_id",
+              "displayName": "case_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "split",
+              "displayName": "split",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "case_type",
+              "displayName": "case_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "sender",
+              "displayName": "sender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "expected_category",
+              "displayName": "expected_category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "f9ed45e5-d09f-4a66-a048-52f249d419ea",
+      "name": "평가 세트 저장",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 사용 데이터 테이블\n- eval_cases_mail\n"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        816,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "2b84631f-2fc8-40fa-897f-88a0f7f2c9d7",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "시작": {
+      "main": [
+        [
+          {
+            "node": "이전 사례 지우기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "이전 사례 지우기": {
+      "main": [
+        [
+          {
+            "node": "평가 세트",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "평가 세트": {
+      "main": [
+        [
+          {
+            "node": "사례 나누기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "사례 나누기": {
+      "main": [
+        [
+          {
+            "node": "평가 세트 저장",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1454a931-0454-4a60-942d-b9f13ab6da8a",
+  "meta": {
+    "instanceId": "10a5c67d3b7c97270ceae20c841dc3e0a60f6027bf994653ce958e1fb31213fd"
+  },
+  "nodeGroups": [],
+  "id": "lWIO69nky47JfRJe",
+  "tags": []
+}

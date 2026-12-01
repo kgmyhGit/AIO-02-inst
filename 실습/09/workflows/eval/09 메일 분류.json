@@ -1,0 +1,408 @@
+{
+  "name": "09 메일 분류",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "sender"
+            },
+            {
+              "name": "subject"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "method"
+            },
+            {
+              "name": "model"
+            }
+          ]
+        }
+      },
+      "id": "b829c0e0-320b-4ff7-a83b-202d87c4ac59",
+      "name": "분류 입력",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 발신 주소와 제목으로 확실히 정할 수 있는 메일만 분류한다.\n// 어느 규칙에도 걸리지 않거나, 서로 다른 갈래의 규칙이 함께 걸리면 정하지 않는다(rule_category = null).\nconst SENDER_RULES = [\n  { pattern: /^(alert|noreply)@(monitor|status)\\./i, category: 'incident' },\n  { pattern: /^(invoice|billing)@/i,                 category: 'billing' },\n  { pattern: /^calendar-noreply@/i,                  category: 'meeting' },\n  { pattern: /^recruit@/i,                           category: 'hr' },\n  { pattern: /^(newsletter|promo)@/i,                category: 'other' },\n];\nconst SUBJECT_RULES = [\n  { pattern: /^\\[장애\\]/,          category: 'incident' },\n  { pattern: /^\\[청구서\\]|세금계산서/, category: 'billing' },\n  { pattern: /^초대:/,             category: 'meeting' },\n  { pattern: /^\\[지원서\\]/,        category: 'hr' },\n  { pattern: /^\\(광고\\)/,          category: 'other' },\n  { pattern: /\\[견적( 요청)?\\]/,   category: 'quote' },\n];\n\nreturn $input.all().map(item => {\n  const mail = item.json;\n  const hits = [];\n  for (const r of SENDER_RULES)  if (r.pattern.test(mail.sender))  hits.push({ by: 'sender',  category: r.category });\n  for (const r of SUBJECT_RULES) if (r.pattern.test(mail.subject)) hits.push({ by: 'subject', category: r.category });\n  const categories = [...new Set(hits.map(h => h.category))];\n  return {\n    json: {\n      ...mail,\n      rule_category: categories.length === 1 ? categories[0] : null,\n      rule_hits: hits.map(h => `${h.by}:${h.category}`).join(', '),\n    },\n  };\n});\n"
+      },
+      "id": "bcaeb4b8-795e-4697-8643-3fd10a73cea2",
+      "name": "규칙 분류",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.method === 'rule' || ($json.method === 'rule_first' && $json.rule_category !== null) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5655caf1-24c2-42b2-a5a9-11f33ba5c3b9",
+      "name": "규칙으로 끝내는가",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f0",
+              "name": "predicted",
+              "value": "={{ $json.rule_category ?? 'unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "f1",
+              "name": "decided_by",
+              "value": "rule",
+              "type": "string"
+            },
+            {
+              "id": "f2",
+              "name": "rule_hits",
+              "value": "={{ $json.rule_hits }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e098c525-6252-44b0-b173-4d462525f390",
+      "name": "규칙 결과",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        976,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=다음 업무 메일을 여섯 갈래 중 하나로 분류해 category에 갈래 이름을 적는다.\n\n- quote: 견적·구매 문의. 구매하기 전에 가격, 수량, 납기, 자료를 묻는 메일\n- incident: 장애·오류 신고. 서비스가 안 되거나 오류가 난다는 신고, 장애 경보, 장애 원인과 조치 공유\n- billing: 청구·결제. 이미 청구되었거나 결제된 금액, 세금계산서, 환불에 관한 메일\n- meeting: 일정·회의. 회의 초대, 일정 조율, 장소 변경. 단, 지원자의 면접 일정은 hr이다\n- hr: 채용·인사. 지원서, 면접, 인턴십, 휴가, 증명서, 연말정산, 입사 안내 같은 인사 업무\n- other: 광고·기타. 광고, 공지, 인사 같은 처리할 일이 없는 메일과 외부 업체의 영업 제안\n\n보낸 사람: {{ $json.sender }}\n제목: {{ $json.subject }}\n본문:\n{{ $json.body }}\n",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "id": "6697a7bd-9c89-450f-a4ac-16034b02af38",
+      "name": "모델 분류",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        976,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "rule": [
+            {
+              "modelIndex": 2,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c1",
+                    "leftValue": "={{ $json.model }}",
+                    "rightValue": "gpt-5-nano",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c1",
+                    "leftValue": "={{ $json.model }}",
+                    "rightValue": "gpt-6-luna",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        }
+      },
+      "id": "a7a24c88-776f-4d02-b0de-babff882a42f",
+      "name": "모델 고르기",
+      "type": "@n8n/n8n-nodes-langchain.modelSelector",
+      "typeVersion": 1,
+      "position": [
+        848,
+        944
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6-luna",
+          "cachedResultName": "gpt-6-luna"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "id": "685c9230-05a4-43f4-a01f-759ad218d293",
+      "name": "gpt-6-luna",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        752,
+        1152
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "xeLFhtHww0Dj9GaF",
+          "name": "OpenAI Encore Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-nano",
+          "cachedResultName": "gpt-5-nano"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "reasoningEffort": "low"
+        }
+      },
+      "id": "f88830ed-0f5a-44b0-a79e-a9fd22b50718",
+      "name": "gpt-5-nano",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        976,
+        1152
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "xeLFhtHww0Dj9GaF",
+          "name": "OpenAI Encore Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"category\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"quote\",\n        \"incident\",\n        \"billing\",\n        \"meeting\",\n        \"hr\",\n        \"other\"\n      ]\n    }\n  },\n  \"required\": [\n    \"category\"\n  ]\n}"
+      },
+      "id": "031e4615-0452-4a1d-a75a-939b933e312e",
+      "name": "분류 형식",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1152,
+        944
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f0",
+              "name": "predicted",
+              "value": "={{ $json.output.category }}",
+              "type": "string"
+            },
+            {
+              "id": "f1",
+              "name": "decided_by",
+              "value": "model",
+              "type": "string"
+            },
+            {
+              "id": "f2",
+              "name": "rule_hits",
+              "value": "={{ $('규칙 분류').item.json.rule_hits }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3753e6ae-a88b-49c8-a9f5-87b3745dc7e2",
+      "name": "모델 결과",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "분류 입력": {
+      "main": [
+        [
+          {
+            "node": "규칙 분류",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "규칙 분류": {
+      "main": [
+        [
+          {
+            "node": "규칙으로 끝내는가",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "규칙으로 끝내는가": {
+      "main": [
+        [
+          {
+            "node": "규칙 결과",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "모델 분류",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "모델 분류": {
+      "main": [
+        [
+          {
+            "node": "모델 결과",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "모델 고르기": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "모델 분류",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gpt-6-luna": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "모델 고르기",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gpt-5-nano": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "모델 고르기",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "분류 형식": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "모델 분류",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4d3f0b83-efaf-49e4-86e4-f1a49c853b05",
+  "meta": {
+    "instanceId": "10a5c67d3b7c97270ceae20c841dc3e0a60f6027bf994653ce958e1fb31213fd"
+  },
+  "nodeGroups": [],
+  "id": "slDp2KSc2RHLev6r",
+  "tags": []
+}

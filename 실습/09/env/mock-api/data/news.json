@@ -1,0 +1,58 @@
+[
+  {
+    "guid": "hk-econ-20260910-001",
+    "title": "기준금리 동결 전망 우세… 시장은 연말 인하 가능성에 주목",
+    "link": "http://mock-api:8000/practice/news/articles/001",
+    "pubDate": "Thu, 10 Sep 2026 08:10:00 +0900",
+    "description": "가상 기사다. 다음 달 통화정책회의를 앞두고 동결 전망이 우세하다는 내용이다."
+  },
+  {
+    "guid": "hk-econ-20260910-002",
+    "title": "8월 수출 전년 대비 증가… 반도체·선박이 견인",
+    "link": "http://mock-api:8000/practice/news/articles/002",
+    "pubDate": "Thu, 10 Sep 2026 08:25:00 +0900",
+    "description": "가상 기사다. 8월 수출이 두 달 연속 늘었다는 잠정 집계다."
+  },
+  {
+    "guid": "hk-econ-20260910-003",
+    "title": "원·달러 환율 이틀째 하락… 외국인 순매수 영향",
+    "link": "http://mock-api:8000/practice/news/articles/003",
+    "pubDate": "Thu, 10 Sep 2026 08:40:00 +0900",
+    "description": "가상 기사다. 외국인 투자자의 주식 순매수가 이어지며 환율이 내렸다는 내용이다."
+  },
+  {
+    "guid": "hk-econ-20260910-004",
+    "title": "소비자물가 상승률 둔화… 농산물 가격은 여전히 부담",
+    "link": "http://mock-api:8000/practice/news/articles/004",
+    "pubDate": "Thu, 10 Sep 2026 09:00:00 +0900",
+    "description": "가상 기사다. 전체 물가 상승률은 낮아졌지만 채소 가격이 높다는 내용이다."
+  },
+  {
+    "guid": "hk-econ-20260910-005",
+    "title": "온라인 쇼핑 거래액 역대 최대… 식품 배송이 성장 주도",
+    "link": "http://mock-api:8000/practice/news/articles/005",
+    "pubDate": "Thu, 10 Sep 2026 09:15:00 +0900",
+    "description": "가상 기사다. 온라인 쇼핑 거래액이 월간 최대치를 기록했다는 통계 발표다."
+  },
+  {
+    "guid": "hk-econ-20260910-006",
+    "title": "중소기업 대출 연체율 소폭 상승… 금융당국 점검 강화",
+    "link": "http://mock-api:8000/practice/news/articles/006",
+    "pubDate": "Thu, 10 Sep 2026 09:30:00 +0900",
+    "description": "가상 기사다. 중소기업 대출 연체율이 올라 점검을 늘린다는 내용이다."
+  },
+  {
+    "guid": "hk-econ-20260910-007",
+    "title": "국제유가 약세 지속… 정유업계 하반기 실적 우려",
+    "link": "http://mock-api:8000/practice/news/articles/007",
+    "pubDate": "Thu, 10 Sep 2026 09:45:00 +0900",
+    "description": "가상 기사다. 국제유가 하락으로 정제 마진이 줄었다는 내용이다."
+  },
+  {
+    "guid": "hk-econ-20260910-008",
+    "title": "청년 고용률 두 달 연속 개선… 서비스업 채용 늘어",
+    "link": "http://mock-api:8000/practice/news/articles/008",
+    "pubDate": "Thu, 10 Sep 2026 10:00:00 +0900",
+    "description": "가상 기사다. 청년층 고용률이 오른 배경을 다룬 내용이다."
+  }
+]

@@ -1,0 +1,223 @@
+{
+  "name": "09 평가 표 만들기",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e26e91f1-0260-4b60-bc3b-a68a1d72cb24",
+      "name": "시작",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        80,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "eval_cases_mail",
+        "columns": {
+          "column": [
+            {
+              "name": "case_id"
+            },
+            {
+              "name": "split"
+            },
+            {
+              "name": "case_type"
+            },
+            {
+              "name": "sender"
+            },
+            {
+              "name": "subject"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "expected_category"
+            },
+            {
+              "name": "note"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "2c1057d6-f2fe-4f25-80ea-888796961b78",
+      "name": "표 만들기: eval_cases_mail",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        304,
+        -80
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "eval_results",
+        "columns": {
+          "column": [
+            {
+              "name": "run_id"
+            },
+            {
+              "name": "condition"
+            },
+            {
+              "name": "repeat",
+              "type": "number"
+            },
+            {
+              "name": "case_id"
+            },
+            {
+              "name": "split"
+            },
+            {
+              "name": "case_type"
+            },
+            {
+              "name": "success",
+              "type": "boolean"
+            },
+            {
+              "name": "failure_type"
+            },
+            {
+              "name": "expected"
+            },
+            {
+              "name": "actual"
+            },
+            {
+              "name": "decided_by"
+            },
+            {
+              "name": "retrieval_hit"
+            },
+            {
+              "name": "citation_ok"
+            },
+            {
+              "name": "ms",
+              "type": "number"
+            },
+            {
+              "name": "llm_calls",
+              "type": "number"
+            },
+            {
+              "name": "prompt_tokens",
+              "type": "number"
+            },
+            {
+              "name": "completion_tokens",
+              "type": "number"
+            },
+            {
+              "name": "tokens_estimated",
+              "type": "boolean"
+            },
+            {
+              "name": "cost_usd",
+              "type": "number"
+            },
+            {
+              "name": "execution_id"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "808e4edb-4c88-460d-9d46-1f76a9d5706e",
+      "name": "표 만들기: eval_results",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        528,
+        -80
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "content": "## eval_cases_mail 컬럼\n\n메일 분류 평가 세트 50건을 담는 표다. 한 행이 메일 한 건이다.\n\n| 컬럼 | 설명 |\n|---|---|\n| case_id | 메일 번호(M-01 형식) |\n| split | validation(검증 30건) 또는 test(최종평가 20건) |\n| case_type | rule_clear(규칙으로 확실), content(내용을 읽어야 함), boundary(두 갈래에 걸침), rule_trap(규칙이 틀린 갈래로 확신) |\n| sender | 보낸 사람 주소 |\n| subject | 메일 제목 |\n| body | 메일 본문 |\n| expected_category | 정답 분류: quote, incident, billing, meeting, hr, other |\n| note | 경계·규칙 함정 메일의 정답 근거(나머지는 빈 칸) |\n",
+        "height": 440,
+        "width": 520,
+        "color": 4
+      },
+      "id": "1192fe96-52a2-4e8f-86e3-2b554e843c54",
+      "name": "주석: eval_cases_mail 컬럼",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## eval_results 컬럼\n\n평가를 실행할 때마다 사례 한 건의 실행 결과가 한 행씩 쌓이는 표다.\n\n| 컬럼 | 설명 |\n|---|---|\n| run_id | 평가 실행 번호(시작 시각, yyyyMMdd-HHmmss) |\n| condition | 테스트 조건 이름(예: 기준선, limit2, 모델_luna) |\n| repeat | 반복 회차(1부터) |\n| case_id | 사례 번호 |\n| split | validation 또는 test |\n| case_type | 사례 유형(정상, 에러 등 테스트 사례) |\n| success | 성공 여부(true/false) |\n| failure_type | 실패 원인(성공이면 빈 칸) |\n| expected | 기대 결과 |\n| actual | 실제 결과 |\n| decided_by | 분류를 정한 주체(rule 또는 model) |\n| retrieval_hit | 찾아야 할 문서를 검색했는가(true/false/n/a) |\n| citation_ok | 인용이 맞는가(true/false/n/a) |\n| ms | 처리 시간(밀리초) |\n| llm_calls | 모델 호출 횟수 |\n| prompt_tokens | 입력 토큰 수 |\n| completion_tokens | 출력 토큰 수 |\n| tokens_estimated | 토큰이 n8n 어림값인가(true면 비용은 최솟값) |\n| cost_usd | 모델 비용(달러) |\n| execution_id | 평가 대상 실행 번호(실행 기록을 여는 데 쓴다) |\n",
+        "height": 960,
+        "width": 520,
+        "color": 4
+      },
+      "id": "e7540311-a552-4e22-9b04-ff5726d4b527",
+      "name": "주석: eval_results 컬럼",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        512,
+        96
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "시작": {
+      "main": [
+        [
+          {
+            "node": "표 만들기: eval_cases_mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "표 만들기: eval_cases_mail": {
+      "main": [
+        [
+          {
+            "node": "표 만들기: eval_results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "dab51817-b40d-4d56-8c79-a94958b32758",
+  "meta": {
+    "instanceId": "10a5c67d3b7c97270ceae20c841dc3e0a60f6027bf994653ce958e1fb31213fd"
+  },
+  "nodeGroups": [],
+  "id": "QlEV4JtpgECAWsHd",
+  "tags": []
+}

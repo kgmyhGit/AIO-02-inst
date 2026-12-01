@@ -1,0 +1,165 @@
+{
+  "name": "09_Light evaluation 2: 메일 분류",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "subject"
+            },
+            {
+              "name": "body"
+            }
+          ]
+        }
+      },
+      "id": "69d7d768-a2ac-49f9-98a0-c766bf2c80d7",
+      "name": "분류 입력",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=다음 업무 메일을 여섯 갈래 중 하나로 분류해 category에 갈래 이름을 적는다.\n\n- quote: 견적·구매 문의\n- incident: 장애·오류 신고\n- billing: 청구·결제(이미 청구되었거나 결제된 금액, 세금계산서, 환불)\n- meeting: 일정·회의\n- hr: 채용·인사(지원서, 면접, 휴가, 증명서)\n- other: 광고·공지·영업 제안처럼 처리할 일이 없는 메일\n\n제목: {{ $json.subject }}\n본문:\n{{ $json.body }}\n",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "id": "9611d0ca-2aec-4e43-8402-770b05985a10",
+      "name": "메일 분류",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6-luna",
+          "cachedResultName": "gpt-6-luna"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "id": "87a7c0a9-b0a4-4bd2-9723-c8122b6e2e42",
+      "name": "gpt-6-luna",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        192,
+        224
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "xeLFhtHww0Dj9GaF",
+          "name": "OpenAI Encore Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"category\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"quote\",\n        \"incident\",\n        \"billing\",\n        \"meeting\",\n        \"hr\",\n        \"other\"\n      ]\n    }\n  },\n  \"required\": [\n    \"category\"\n  ]\n}"
+      },
+      "id": "e4969fec-1601-489f-8e60-0db0f1f2e515",
+      "name": "분류 형식",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c0",
+              "name": "category",
+              "value": "={{ $json.output.category }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2b70fe5b-fe4c-4b60-afcb-5deecf2cc675",
+      "name": "분류 결과",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "분류 입력": {
+      "main": [
+        [
+          {
+            "node": "메일 분류",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "메일 분류": {
+      "main": [
+        [
+          {
+            "node": "분류 결과",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gpt-6-luna": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "메일 분류",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "분류 형식": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "메일 분류",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "af3776bd-d10a-4751-bbcc-56cc37ff95ba",
+  "meta": {
+    "instanceId": "10a5c67d3b7c97270ceae20c841dc3e0a60f6027bf994653ce958e1fb31213fd"
+  },
+  "nodeGroups": [],
+  "id": "j88iwR0gNDRh26DT",
+  "tags": []
+}
