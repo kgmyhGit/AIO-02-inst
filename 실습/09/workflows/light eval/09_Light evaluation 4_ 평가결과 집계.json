@@ -1,0 +1,96 @@
+{
+  "name": "09_Light evaluation 4: 평가결과 집계",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -48
+      ],
+      "id": "4bc729d9-7721-455c-931a-af533aaabd01",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "drW5xGrw8u0tNvbo",
+          "mode": "list",
+          "cachedResultName": "light_eval_mail",
+          "cachedResultUrl": "/projects/v7pUrkzpSuSJCp9z/datatables/drW5xGrw8u0tNvbo"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "actual_category",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -80,
+        -48
+      ],
+      "id": "f23d2ff5-bccc-4532-a4fa-29842e7c7c2e",
+      "name": "평가한 데이터들 조회"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 전체 행 item들 조회\nconst rows = $input.all().map(i => i.json);\n// 맞은 행, 틀린 행(item) 조회\nconst right = rows.filter(i => i.categorization);\nconst wrong = rows.filter(i => !i.categorization);\n\n// 출력 결과\nreturn [{\n  json: {\n    total_rows: rows.length, // 평가한 데이터 개수\n    correct_rows: right.length,// 맞은 것 개수\n    wrong_rows: wrong.length,// 틀린 것 개수\n    accuracy: right.length / rows.length, // 정확도 : 맞은 것의 비율\n    wrong_case: wrong.map(i => ({ // 틀린 테스트케이스의 정보를 object로 반환.\n      case_id: i.case_id, \n      subject: i.subject,\n      expected: i.expected_category,\n      actual: i.actual_category\n    }))\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        -48
+      ],
+      "id": "38da0421-fd02-4d9c-b6fc-409191d90bab",
+      "name": "집계"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "평가한 데이터들 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "평가한 데이터들 조회": {
+      "main": [
+        [
+          {
+            "node": "집계",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0690543d-3166-4448-9f38-b91264bd3ac8",
+  "meta": {
+    "instanceId": "f6e0a1e2ac41945a9aa7ff8a8aaa0cebc12a3bcc981a929ad5cf810a090e11ae"
+  },
+  "nodeGroups": [],
+  "id": "t28UkV5vVquV3ZOr",
+  "tags": []
+}

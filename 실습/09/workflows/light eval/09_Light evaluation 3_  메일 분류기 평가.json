@@ -1,0 +1,233 @@
+{
+  "name": "09_Light evaluation 3:  메일 분류기 평가",
+  "nodes": [
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "drW5xGrw8u0tNvbo",
+          "mode": "list",
+          "cachedResultName": "light_eval_mail",
+          "cachedResultUrl": "/projects/v7pUrkzpSuSJCp9z/datatables/drW5xGrw8u0tNvbo"
+        },
+        "filterRows": true,
+        "filters": {
+          "conditions": []
+        }
+      },
+      "type": "n8n-nodes-base.evaluationTrigger",
+      "typeVersion": 4.7,
+      "position": [
+        -304,
+        -80
+      ],
+      "id": "929f16db-78da-4f83-b282-d11c2c25b99a",
+      "name": "DataTable에서 한 행씩 모두 조회"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "RSvw1AJwBUc2p26M",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/RSvw1AJwBUc2p26M",
+          "cachedResultName": "09_Light evaluation 2: 메일 분류"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "subject": "={{ $json.subject }}",
+            "body": "={{ $json.body }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -48,
+        -80
+      ],
+      "id": "0ac75976-ec1b-477b-8f2f-5a512d7079e7",
+      "name": "평가대상 워크플로우 호출"
+    },
+    {
+      "parameters": {
+        "operation": "setMetrics",
+        "metric": "categorization",
+        "expectedAnswer": "={{ $('DataTable에서 한 행씩 모두 조회').item.json.expected_category }}",
+        "actualAnswer": "={{ $json.category }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        128,
+        -80
+      ],
+      "id": "5938719d-235a-4f85-8886-746c64c7348d",
+      "name": "일치 확인"
+    },
+    {
+      "parameters": {
+        "operation": "setMetrics",
+        "expectedAnswer": "={{ $('DataTable에서 한 행씩 모두 조회').item.json.body }}",
+        "actualAnswer": "={{ $json.category }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        128,
+        128
+      ],
+      "id": "83ad7ba5-e853-4772-a360-c67f6c196234",
+      "name": "correctness"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-6-luna",
+          "mode": "list",
+          "cachedResultName": "gpt-6-luna"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        352
+      ],
+      "id": "9159af57-458f-41fe-bf4c-80e67ced05e4",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "0aIIz13kma79hikH",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "drW5xGrw8u0tNvbo",
+          "mode": "list",
+          "cachedResultName": "light_eval_mail",
+          "cachedResultUrl": "/projects/v7pUrkzpSuSJCp9z/datatables/drW5xGrw8u0tNvbo"
+        },
+        "outputs": {
+          "values": [
+            {
+              "outputName": "actual_category",
+              "outputValue": "={{ $('평가대상 워크플로우 호출').item.json.category }}"
+            },
+            {
+              "outputName": "categorization",
+              "outputValue": "={{ $json.Categorization }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        304,
+        -80
+      ],
+      "id": "0fc381ad-9628-467c-ac83-bfea01c7daaa",
+      "name": "DataTable에 결과 저장"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "DataTable에서 한 행씩 모두 조회": {
+      "main": [
+        [
+          {
+            "node": "평가대상 워크플로우 호출",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "평가대상 워크플로우 호출": {
+      "main": [
+        [
+          {
+            "node": "일치 확인",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "correctness",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "correctness",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "일치 확인": {
+      "main": [
+        [
+          {
+            "node": "DataTable에 결과 저장",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "10088bd1-726e-4583-b39e-300306f0d8cc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f6e0a1e2ac41945a9aa7ff8a8aaa0cebc12a3bcc981a929ad5cf810a090e11ae"
+  },
+  "nodeGroups": [],
+  "id": "7yw5lwgzIjlGW8bF",
+  "tags": []
+}
