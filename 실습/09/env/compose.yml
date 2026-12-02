@@ -116,7 +116,7 @@ services:
     # 모델 저장소가 2026-11-21에 config.json 형식을 바꾸어 TEI 1.9가 읽지 못한다.
     # 그래서 바뀌기 전 리비전(2025-07-05)으로 고정한다.
     command: ["--model-id", "Alibaba-NLP/gte-multilingual-reranker-base", "--revision", "8215cf04918ba6f7b6a62bb44238ce2953d8831c", "--max-batch-tokens", "4096"]
-    mem_limit: 6g
+    mem_limit: 4g
     volumes:
       - reranker_data:/data
 

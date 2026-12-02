@@ -3,13 +3,13 @@
   "nodes": [
     {
       "parameters": {},
-      "id": "5cb0f71c-b689-46d6-b964-4a8fd7ec70a5",
+      "id": "b64344a9-416b-4973-add8-810894f9ce7e",
       "name": "시작",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        0,
-        160
+        -16,
+        128
       ]
     },
     {
@@ -25,13 +25,13 @@
             {
               "id": "f1",
               "name": "limit",
-              "value": 4,
+              "value": 10,
               "type": "number"
             },
             {
               "id": "f2",
               "name": "rerank",
-              "value": false,
+              "value": true,
               "type": "boolean"
             },
             {
@@ -44,13 +44,13 @@
         },
         "options": {}
       },
-      "id": "700a91ad-57d2-4969-aef2-e5aa28dce540",
+      "id": "e672879a-43fc-4a49-97ab-8f681ef51b17",
       "name": "검색 설정",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        208,
-        160
+        192,
+        128
       ]
     },
     {
@@ -59,13 +59,13 @@
         "jsonOutput": "{\"questions\": [{\"question_id\": \"Q-01\", \"question_type\": \"single\", \"question\": \"첫 번째 근대 올림픽은 어디에서 열렸나요?\", \"expected_docs\": [\"OLY-01\"], \"expected_answer\": \"1896년 그리스 아테네\"}, {\"question_id\": \"Q-02\", \"question_type\": \"single\", \"question\": \"오륜기는 언제 처음 경기장에 걸렸어?\", \"expected_docs\": [\"OLY-02\"], \"expected_answer\": \"1920년 앤트워프 하계 올림픽\"}, {\"question_id\": \"Q-03\", \"question_type\": \"single\", \"question\": \"성화 봉송은 어느 대회부터 했나요?\", \"expected_docs\": [\"OLY-02\"], \"expected_answer\": \"1936년 베를린 하계 올림픽\"}, {\"question_id\": \"Q-04\", \"question_type\": \"single\", \"question\": \"동계 올림픽이 하계 올림픽과 다른 해에 열리기 시작한 건 언제부터예요?\", \"expected_docs\": [\"OLY-03\"], \"expected_answer\": \"1994년 릴레함메르 대회부터\"}, {\"question_id\": \"Q-05\", \"question_type\": \"single\", \"question\": \"서울 올림픽 마스코트 이름이 뭐였죠?\", \"expected_docs\": [\"OLY-04\"], \"expected_answer\": \"호돌이\"}, {\"question_id\": \"Q-06\", \"question_type\": \"single\", \"question\": \"평창 올림픽은 며칠부터 며칠까지 했어?\", \"expected_docs\": [\"OLY-05\"], \"expected_answer\": \"2018년 2월 9일부터 2월 25일까지\"}, {\"question_id\": \"Q-07\", \"question_type\": \"single\", \"question\": \"도쿄 올림픽은 왜 2021년에 열렸나요?\", \"expected_docs\": [\"OLY-06\"], \"expected_answer\": \"코로나19 대유행으로 1년 연기\"}, {\"question_id\": \"Q-08\", \"question_type\": \"single\", \"question\": \"파리 올림픽 개회식은 어디서 했어요?\", \"expected_docs\": [\"OLY-07\"], \"expected_answer\": \"센강\"}, {\"question_id\": \"Q-09\", \"question_type\": \"single\", \"question\": \"2032년 하계 올림픽 개최지는?\", \"expected_docs\": [\"OLY-08\"], \"expected_answer\": \"오스트레일리아 브리즈번\"}, {\"question_id\": \"Q-10\", \"question_type\": \"single\", \"question\": \"유도는 왜 동메달이 두 개예요?\", \"expected_docs\": [\"OLY-09\"], \"expected_answer\": \"3위 결정전을 하지 않는 종목이라 동메달을 두 개 준다\"}, {\"question_id\": \"Q-11\", \"question_type\": \"single\", \"question\": \"우리나라가 처음 올림픽 금메달 딴 건 누구야?\", \"expected_docs\": [\"OLY-11\"], \"expected_answer\": \"1976년 몬트리올, 레슬링 양정모\"}, {\"question_id\": \"Q-12\", \"question_type\": \"single\", \"question\": \"첫 번째 패럴림픽은 어디에서 열렸어?\", \"expected_docs\": [\"OLY-10\"], \"expected_answer\": \"1960년 로마\"}, {\"question_id\": \"Q-13\", \"question_type\": \"multi\", \"question\": \"서울 올림픽과 평창 동계 올림픽에서 한국이 딴 금메달을 합치면 몇 개예요?\", \"expected_docs\": [\"OLY-04\", \"OLY-05\"], \"expected_answer\": \"12개 + 5개 = 17개\"}, {\"question_id\": \"Q-14\", \"question_type\": \"multi\", \"question\": \"파리 올림픽 때 한국 금메달은 도쿄 때보다 몇 개 많았어?\", \"expected_docs\": [\"OLY-06\", \"OLY-07\"], \"expected_answer\": \"13개 - 6개 = 7개\"}, {\"question_id\": \"Q-15\", \"question_type\": \"multi\", \"question\": \"반다비는 어느 대회 마스코트고, 그 대회는 올림픽과 같은 도시에서 열렸나요?\", \"expected_docs\": [\"OLY-05\", \"OLY-10\"], \"expected_answer\": \"2018 평창 동계 패럴림픽. 1988년부터 같은 도시에서 이어서 연다\"}, {\"question_id\": \"Q-16\", \"question_type\": \"colloquial\", \"question\": \"그 호랑이 마스코트 있잖아, 흰 호랑이. 그게 어느 대회였지?\", \"expected_docs\": [\"OLY-05\"], \"expected_answer\": \"수호랑, 2018 평창 동계 올림픽\"}, {\"question_id\": \"Q-17\", \"question_type\": \"colloquial\", \"question\": \"배 타고 입장한 올림픽에서 처음 생긴 춤 종목이 뭐야?\", \"expected_docs\": [\"OLY-07\"], \"expected_answer\": \"브레이킹\"}, {\"question_id\": \"Q-18\", \"question_type\": \"no_answer\", \"question\": \"2028 로스앤젤레스 올림픽 마스코트 이름은?\", \"expected_docs\": [], \"expected_answer\": \"문서에 없다\"}, {\"question_id\": \"Q-19\", \"question_type\": \"no_answer\", \"question\": \"파리 올림픽 남자 마라톤 우승자는 누구예요?\", \"expected_docs\": [], \"expected_answer\": \"문서에 없다\"}, {\"question_id\": \"Q-20\", \"question_type\": \"no_answer\", \"question\": \"서울이 올림픽 개최지로 결정된 건 몇 년이에요?\", \"expected_docs\": [], \"expected_answer\": \"문서에 없다\"}]}",
         "options": {}
       },
-      "id": "0209a98b-67ec-4b3b-815e-65de291833ea",
+      "id": "d72b03a3-7b51-45d3-8ec6-b2769fc3816e",
       "name": "질문 넣기",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        400,
-        160
+        384,
+        128
       ]
     },
     {
@@ -73,26 +73,26 @@
         "fieldToSplitOut": "questions",
         "options": {}
       },
-      "id": "bddcc3ae-f755-42a9-bb45-46bc66dc066e",
+      "id": "d6b8f53c-55f0-4022-9ddc-140af62e3650",
       "name": "질문 나누기",
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [
-        608,
-        160
+        592,
+        128
       ]
     },
     {
       "parameters": {
         "options": {}
       },
-      "id": "8bec0aa5-4b00-4dc4-8474-4a5baceaff8c",
+      "id": "8e58f04d-3780-4598-b343-68332a46bf75",
       "name": "질문 반복",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        800,
-        160
+        784,
+        128
       ]
     },
     {
@@ -110,13 +110,13 @@
         "includeOtherFields": true,
         "options": {}
       },
-      "id": "6f17c376-8e93-44f3-9bad-613e8973f90d",
+      "id": "6d2b0f09-915b-4b3d-aa93-ac1ffafbc8c4",
       "name": "시작 시각",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1008,
-        256
+        992,
+        224
       ]
     },
     {
@@ -127,19 +127,19 @@
         "topK": "={{ $('검색 설정').first().json.limit }}",
         "options": {}
       },
-      "id": "cf51c212-19e4-4b44-9963-e4539f1714ba",
+      "id": "bb23be39-4b3f-4051-be0c-bc3a6526f832",
       "name": "청크 검색",
       "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
       "typeVersion": 1.3,
       "position": [
-        1200,
-        256
+        1184,
+        224
       ],
       "alwaysOutputData": true,
       "credentials": {
         "postgres": {
-          "id": "pgvecRagTest0001",
-          "name": "Postgres pgvector 시험(PG에세이)"
+          "id": "T6S8CzKEHQ9N6fGD",
+          "name": "n8n_exam DB Account"
         }
       }
     },
@@ -148,18 +148,18 @@
         "model": "text-embedding-3-large",
         "options": {}
       },
-      "id": "263f2bd6-f8c8-4643-ad7c-71c27d9dd52d",
+      "id": "972267bf-52c3-4664-a7a6-e21a662eb94c",
       "name": "Embeddings OpenAI",
       "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
       "typeVersion": 1.2,
       "position": [
-        1200,
-        464
+        1184,
+        432
       ],
       "credentials": {
         "openAiApi": {
-          "id": "xeLFhtHww0Dj9GaF",
-          "name": "OpenAI Encore Account"
+          "id": "0aIIz13kma79hikH",
+          "name": "OpenAI account"
         }
       }
     },
@@ -169,13 +169,13 @@
         "destinationFieldName": "hits",
         "options": {}
       },
-      "id": "81bf85d1-3a28-4d82-bdb9-a62c6b86c90e",
+      "id": "12097c17-fc6b-46c9-a225-b305fe558729",
       "name": "후보 모으기",
       "type": "n8n-nodes-base.aggregate",
       "typeVersion": 1,
       "position": [
-        1408,
-        256
+        1488,
+        224
       ]
     },
     {
@@ -203,13 +203,13 @@
         },
         "options": {}
       },
-      "id": "0f950333-16c0-4cd0-b468-206f6fcc1386",
+      "id": "90531614-d01d-458b-9b27-d77367ceca11",
       "name": "리랭킹 하는가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1600,
-        256
+        1664,
+        224
       ]
     },
     {
@@ -223,40 +223,81 @@
           "timeout": 30000
         }
       },
-      "id": "1da60b84-9f2c-409f-927d-9f01aacdb2c0",
+      "id": "c7288b36-8c65-45fa-9606-e8ff0a2e7321",
       "name": "리랭커 호출",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1808,
-        160
+        1872,
+        128
       ]
     },
     {
       "parameters": {
-        "jsCode": "// 질문 하나의 검색 결과를 판정한다. 리랭킹을 했으면 리랭커 순서로, 안 했으면 벡터 검색 순서로 상위 N개를 고른다.\nconst s = $('검색 설정').first().json;\nconst q = $('질문 반복').first().json;\nconst hits = $('후보 모으기').first().json.hits.filter(h => h.document);\n\nlet ranked;\nif (s.rerank) {\n  // 리랭커는 [{ index, score }, ...]를 점수가 높은 순서로 돌려준다. n8n은 배열의 원소를 아이템 하나씩으로 나눈다.\n  ranked = $input.all().map(i => ({ hit: hits[i.json.index], score: i.json.score }));\n} else {\n  ranked = hits.map(h => ({ hit: h, score: h.score }));\n}\nconst top = ranked.slice(0, s.top_n);\nconst topDocs = top.map(t => t.hit.document.metadata.doc_id);\nconst expected = q.expected_docs || [];\n\nreturn [{\n  json: {\n    question_id: q.question_id,\n    question_type: q.question_type,\n    hit: expected.length === 0 ? null : expected.every(d => topDocs.includes(d)),\n    top_docs: topDocs.join(', '),\n    top_score: top.length ? Math.round(top[0].score * 1000) / 1000 : null,\n    context_chars: top.reduce((a, t) => a + t.hit.document.pageContent.length, 0),\n    ms: $now.toMillis() - $('시작 시각').first().json.started_ms,\n  },\n}];\n"
+        "jsCode": "// 질문 하나의 검색 결과를 판정한다. 리랭킹을 했으면 리랭커 순서로, 안 했으면 벡터 검색 순서로 상위 N개를 고른다.\nconst s = $('검색 설정').first().json; // 설정한 값 조회\nconst q = $('질문 반복').first().json; // 현재 test case (질문)\nconst hits = $('후보 모으기').first().json.hits.filter(h => h.document); // 기본 embedding 모델(bi encoder)로 조회한 결과\n\nlet ranked;\nif (s.rerank) {\n  // 리랭커는 [{ index, score }, ...]를 점수가 높은 순서로 돌려준다. n8n은 배열의 원소를 아이템 하나씩으로 나눈다.\n  ranked = $input.all().map(i => ({ hit: hits[i.json.index], score: i.json.score }));\n} else {\n  ranked = hits.map(h => ({ hit: h, score: h.score })); // 순위대로 {hit: 검색문서, score: 유사도점수}\n}\nconst top = ranked.slice(0, s.top_n); // ranked 에서 top_n개 추출\nconst topDocs = top.map(t => t.hit.document.metadata.doc_id); // top_n의 문서 id들\nconst expected = q.expected_docs || [];                        // test case에 검색 기대 문서 id들\n\nreturn [{\n  json: {\n    question_id: q.question_id,\n    question_type: q.question_type,\n    hit: expected.length === 0 ? null : expected.every(d => topDocs.includes(d)),// 검색된 문서가 expected 문서안에 있는지 여부\n    top_docs: topDocs.join(', '),\n    top_score: top.length ? Math.round(top[0].score * 1000) / 1000 : null,\n    context_chars: top.reduce((a, t) => a + t.hit.document.pageContent.length, 0),\n    ms: $now.toMillis() - $('시작 시각').first().json.started_ms,\n  },\n}];\n"
       },
-      "id": "7ba5c1ab-01e1-42ef-afc4-0bfb939cf97f",
+      "id": "4c4654ce-c41a-4975-ba3c-b7134d9b9a9c",
       "name": "판정",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2000,
-        256
+        2064,
+        240
       ]
     },
     {
       "parameters": {
-        "jsCode": "// 질문 반복이 끝나면 판정 결과를 모아 적중률, 문맥 길이, 걸린 시간을 계산한다.\n// Loop Over Items의 done 출력은 반복 안에서 되돌아온 모든 아이템(판정 결과)을 한꺼번에 내보낸다.\nconst rows = $input.all().map(i => i.json);\nconst answerable = rows.filter(r => r.hit !== null);\nconst sorted = rows.map(r => r.ms).sort((a, b) => a - b);\nconst median = sorted.length ? (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.floor(sorted.length / 2)]) / 2\nconst p95 = sorted.length ? sorted[Math.max(0, Math.ceil(0.95 * sorted.length) - 1)] : null;\nconst s = $('검색 설정').first().json;\nreturn [{\n  json: {\n    table: s.table, limit: s.limit, rerank: s.rerank, top_n: s.top_n,\n    questions: rows.length,\n    hit_rate: answerable.length ? +(answerable.filter(r => r.hit).length / answerable.length).toFixed(3) : null,\n    misses: answerable.filter(r => !r.hit).map(r => `${r.question_id}(${r.top_docs})`).join(' / '),\n    no_answer_top_scores: rows.filter(r => r.hit === null).map(r => `${r.question_id}:${r.top_score}`).join(', '),\n    context_chars_avg: Math.round(rows.reduce((a, r) => a + r.context_chars, 0) / rows.length),\n    ms_median: median, ms_p95: p95,\n  },\n}];\n"
+        "jsCode": "// 질문 반복이 끝나면 판정 결과를 모아 적중률, 문맥 길이, 걸린 시간을 계산한다.\n// Loop Over Items의 done 출력은 반복 안에서 되돌아온 모든 아이템(판정 결과)을 한꺼번에 내보낸다.\nconst rows = $input.all().map(i => i.json);\nconst answerable = rows.filter(r => r.hit !== null);\nconst sorted = rows.map(r => r.ms).sort((a, b) => a - b);\nconst median = sorted.length ? (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.floor(sorted.length / 2)]) / 2 : null\nconst p95 = sorted.length ? sorted[Math.max(0, Math.ceil(0.95 * sorted.length) - 1)] : null;\nconst s = $('검색 설정').first().json;\nreturn [{\n  json: {\n    table: s.table, limit: s.limit, rerank: s.rerank, top_n: s.top_n,\n    questions: rows.length,\n    hit_rate: answerable.length ? +(answerable.filter(r => r.hit).length / answerable.length).toFixed(3) : null,\n    misses: answerable.filter(r => !r.hit).map(r => `${r.question_id}(${r.top_docs})`).join(' / '),\n    no_answer_top_scores: rows.filter(r => r.hit === null).map(r => `${r.question_id}:${r.top_score}`).join(', '),\n    context_chars_avg: Math.round(rows.reduce((a, r) => a + r.context_chars, 0) / rows.length),\n    ms_median: median, ms_p95: p95,\n  },\n}];\n"
       },
-      "id": "d46828cd-cad4-43ae-82d5-8e0023fffc60",
+      "id": "cd0ddde1-7cde-4ba7-9a8f-3cf8a711ceef",
       "name": "요약",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1008,
-        0
+        992,
+        -32
       ]
+    },
+    {
+      "parameters": {
+        "content": "## 주요 설정\nlimit:   처음 조회할 문서 개수 - rerank 사용시 크게 잡아준다.\ntop_n:   최종적으로 모델에 보낼 문서 개수",
+        "height": 96,
+        "width": 384
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        16,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "c6093c0d-b836-4dce-a82d-aafc02dcd388",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Bi Encoder 검색"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1168,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "174aa11a-e3c2-4219-bb40-1467d1187961",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## 리랭크 테스트\n\n- rerank: true\n- limit: 10\n- top_n: 4"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        288
+      ],
+      "typeVersion": 1,
+      "id": "fb5d7503-fc00-4c5a-8e57-ec3e95e7067f",
+      "name": "Sticky Note2"
     }
   ],
   "pinData": {},
@@ -413,11 +454,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "5d543a55-a89b-4d8b-9456-c7f5a81a2983",
+  "versionId": "c01a5517-44a5-4850-be73-7fd15ed4933f",
   "meta": {
-    "instanceId": "10a5c67d3b7c97270ceae20c841dc3e0a60f6027bf994653ce958e1fb31213fd"
+    "instanceId": "f6e0a1e2ac41945a9aa7ff8a8aaa0cebc12a3bcc981a929ad5cf810a090e11ae"
   },
   "nodeGroups": [],
-  "id": "kU6aSGIJQl93XlSx",
+  "id": "10dNCfEsrxW9jEyU",
   "tags": []
 }
